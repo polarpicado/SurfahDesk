@@ -42,15 +42,7 @@ export function DataTableRowActions<TData extends { id: string }>({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
         {/* Row actions are temporarily removed per user request */}
-        {user?.role === 'admin' && (
-            <>
-                {/* <DropdownMenuSeparator /> */}
-                <DropdownMenuItem className="text-red-500 focus:text-red-500">
-                <Trash className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-                {t('delete')}
-                </DropdownMenuItem>
-            </>
-        )}
+        
       </DropdownMenuContent>
     </DropdownMenu>
   );
