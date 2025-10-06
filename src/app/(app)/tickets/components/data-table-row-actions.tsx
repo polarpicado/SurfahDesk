@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export function DataTableRowActions<TData extends { id: string }>({
         {user?.role === 'admin' && (
             <>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem className="text-red-500 focus:text-red-500">
                 <Trash className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
                 {t('delete')}
                 </DropdownMenuItem>
@@ -57,3 +58,5 @@ export function DataTableRowActions<TData extends { id: string }>({
     </DropdownMenu>
   );
 }
+
+    

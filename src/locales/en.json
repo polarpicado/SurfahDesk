@@ -96,5 +96,9 @@
     "new_user": "New User",
     "create_new_user": "Create New User",
     "create_user": "Create User",
-    "select_role": "Select a role"
+    "select_role": "Select a role",
+    "field_is_required": "This field is required",
+    "password_min_length": "Password must be at least 6 characters"
 }
+
+    

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -53,9 +54,9 @@ const profileFormSchema = z.object({
 });
 
 const passwordFormSchema = z.object({
-    currentPassword: z.string().min(1),
-    newPassword: z.string().min(6),
-    confirmPassword: z.string().min(6),
+    currentPassword: z.string().min(1, { message: "field_is_required" }),
+    newPassword: z.string().min(6, { message: "password_min_length" }),
+    confirmPassword: z.string().min(6, { message: "password_min_length" }),
 }).refine(data => data.newPassword === data.confirmPassword, {
     message: "passwords_do_not_match",
     path: ["confirmPassword"],
@@ -279,7 +280,9 @@ export default function ProfilePage() {
                             <FormControl>
                                 <Input type="password" {...field} />
                             </FormControl>
-                            <FormMessage />
+                             <FormMessage>
+                                {passwordForm.formState.errors.currentPassword && t(passwordForm.formState.errors.currentPassword.message || '')}
+                            </FormMessage>
                             </FormItem>
                         )}
                     />
@@ -292,7 +295,9 @@ export default function ProfilePage() {
                             <FormControl>
                                 <Input type="password" {...field} />
                             </FormControl>
-                            <FormMessage />
+                            <FormMessage>
+                                {passwordForm.formState.errors.newPassword && t(passwordForm.formState.errors.newPassword.message || '')}
+                            </FormMessage>
                             </FormItem>
                         )}
                     />
@@ -321,3 +326,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
