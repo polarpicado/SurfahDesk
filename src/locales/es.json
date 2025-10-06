@@ -116,5 +116,10 @@
     "select_priority": "Seleccione una prioridad",
     "description": "Descripción",
     "description_placeholder": "Describa el problema o requerimiento...",
-    "create_ticket": "Crear Ticket"
+    "create_ticket": "Crear Ticket",
+    "status_tooltip_new": "El ticket ha sido creado y está pendiente de asignación.",
+    "status_tooltip_open": "El ticket ha sido asignado y está en espera por el especialista.",
+    "status_tooltip_in-progress": "El especialista está trabajando activamente en el ticket.",
+    "status_tooltip_resolved": "El especialista ha proporcionado una solución.",
+    "status_tooltip_closed": "El ticket ha sido cerrado después de la resolución."
 }

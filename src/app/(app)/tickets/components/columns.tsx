@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { DataTableRowActions } from "./data-table-row-actions";
 import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
   {
@@ -19,12 +21,17 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          {t('ticket_id')}
+          ID
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
     },
     cell: ({ row }) => <div className="ml-4">{row.getValue("id")}</div>,
+  },
+  {
+    accessorKey: "type",
+    header: t('ticket_type'),
+    cell: ({ row }) => <div>{t(row.getValue("type"))}</div>
   },
   {
     accessorKey: "title",
@@ -35,10 +42,10 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
   },
   {
     accessorKey: "requester",
-    header: t('requester'),
+    header: t('client'),
     cell: ({ row }) => {
       const requester = row.getValue("requester") as Ticket["requester"];
-      return <div>{`${requester.firstName} ${requester.lastName}`}</div>;
+      return <div>{`${requester.firstName} ${requester.lastName}`.trim() || requester.email}</div>;
     },
   },
   {
@@ -47,16 +54,26 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
     cell: ({ row }) => {
       const status = row.getValue("status") as string;
       return (
-        <Badge
-          className={cn({
-            "bg-blue-200 text-blue-800": status === "open",
-            "bg-yellow-200 text-yellow-800": status === "in-progress",
-            "bg-green-200 text-green-800": status === "resolved",
-            "bg-gray-200 text-gray-800": status === "closed",
-          })}
-        >
-          {t(status)}
-        </Badge>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger>
+                    <Badge
+                        className={cn({
+                            "bg-blue-200 text-blue-800": status === "open",
+                            "bg-yellow-200 text-yellow-800": status === "in-progress",
+                            "bg-green-200 text-green-800": status === "resolved",
+                            "bg-gray-200 text-gray-800": status === "closed",
+                            "bg-purple-200 text-purple-800": status === "new",
+                        })}
+                        >
+                        {t(status)}
+                    </Badge>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p>{t(`status_tooltip_${status}`)}</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
       );
     },
     filterFn: (row, id, value) => {
@@ -91,7 +108,7 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
     header: t('assignee'),
     cell: ({ row }) => {
       const assignee = row.getValue("assignee") as Ticket["assignee"];
-      return <div>{assignee ? `${assignee.firstName} ${assignee.lastName}`: t('unassigned')}</div>;
+      return <div>{assignee ? `${assignee.firstName} ${assignee.lastName}`.trim() || assignee.email : t('unassigned')}</div>;
     },
   },
   {
