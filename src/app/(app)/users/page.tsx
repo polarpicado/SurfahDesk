@@ -246,6 +246,20 @@ export default function UsersPage() {
     const userToUpdate = users.find(u => u.id === id);
     if (!userToUpdate) return;
 
+    // Rule: There must be at least one admin
+    const adminCount = users.filter(u => u.role === 'admin').length;
+    const isLastAdmin = userToUpdate.role === 'admin' && adminCount === 1;
+    const isChangingToNonAdmin = values.role !== 'admin';
+
+    if (isLastAdmin && isChangingToNonAdmin) {
+      toast({
+        variant: "destructive",
+        title: "No se puede cambiar el rol",
+        description: "Debe haber al menos un administrador en el sistema.",
+      });
+      return;
+    }
+
     const updatedUser: User = {
         ...userToUpdate,
         ...values,
@@ -338,5 +352,7 @@ export default function UsersPage() {
     </div>
   );
 }
+
+    
 
     
