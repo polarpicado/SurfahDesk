@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -23,17 +24,20 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/use-translation";
+import { useRouter } from "next/navigation";
+import { Ticket } from "@/lib/types";
 
-interface DataTableProps<TData, TValue> {
+interface DataTableProps<TData extends { id: string }, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends { id: string }, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
   const { t } = useTranslation();
+  const router = useRouter();
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
@@ -51,6 +55,10 @@ export function DataTable<TData, TValue>({
       columnFilters,
     },
   });
+
+  const handleRowClick = (row: TData) => {
+    router.push(`/tickets/${row.id}`);
+  };
 
   return (
     <div>
@@ -90,9 +98,15 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
+                  onClick={() => handleRowClick(row.original)}
+                  className="cursor-pointer"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} onClick={(e) => {
+                      if ((cell.column.id === 'actions')) {
+                        e.stopPropagation();
+                      }
+                    }}>
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()

@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/context/auth-context";
 import type { Row } from "@tanstack/react-table";
-import { MoreHorizontal, Pen, Trash } from "lucide-react";
+import { MoreHorizontal, Pen, Trash, Eye } from "lucide-react";
 import Link from "next/link";
 
 interface DataTableRowActionsProps<TData> {
@@ -25,6 +25,7 @@ export function DataTableRowActions<TData extends { id: string }>({
 }: DataTableRowActionsProps<TData>) {
   const ticket = row.original;
   const { user } = useAuth();
+  const canEdit = user?.role === 'admin' || user?.role === 'specialist';
 
   return (
     <DropdownMenu>
@@ -39,12 +40,17 @@ export function DataTableRowActions<TData extends { id: string }>({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
         <DropdownMenuItem asChild>
-          <Link href={`/tickets/${ticket.id}`}>{t('view_ticket')}</Link>
+          <Link href={`/tickets/${ticket.id}`}>
+            <Eye className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
+            {t('view_ticket')}
+          </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Pen className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-          {t('edit')}
-        </DropdownMenuItem>
+        {canEdit && (
+            <DropdownMenuItem>
+                <Pen className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
+                {t('edit')}
+            </DropdownMenuItem>
+        )}
         {user?.role === 'admin' && (
             <>
                 <DropdownMenuSeparator />
@@ -58,5 +64,3 @@ export function DataTableRowActions<TData extends { id: string }>({
     </DropdownMenu>
   );
 }
-
-    
