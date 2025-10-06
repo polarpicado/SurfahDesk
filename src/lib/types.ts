@@ -40,6 +40,7 @@ export type Ticket = {
   category: string;
   subcategory?: string;
   comments?: Comment[];
+  suggestedArticles?: string[];
 };
 
 export type KnowledgeBaseArticle = {

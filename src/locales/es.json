@@ -141,7 +141,6 @@
     "confirm_delete_comment": "¿Estás seguro de que quieres eliminar este comentario? Esta acción no se puede deshacer.",
     "internal": "Interno",
     "ticket_closed": "Ticket Cerrado",
-    "ticket_closed_no_comments": "Este ticket está cerrado. No se pueden realizar más comentarios o acciones."
+    "ticket_closed_no_comments": "Este ticket está cerrado. No se pueden realizar más comentarios o acciones.",
+    "reanalyze": "Volver a analizar"
 }
-
-    

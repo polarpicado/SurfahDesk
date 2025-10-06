@@ -49,7 +49,7 @@ export default function TicketDetailPage() {
         
         <TicketComments ticket={ticket} onTicketUpdate={updateTicket} />
         
-        <SuggestedArticles incidentDescription={ticket.description} />
+        <SuggestedArticles ticket={ticket} onTicketUpdate={updateTicket} />
       </div>
 
       <div className="space-y-6 lg:col-span-1">

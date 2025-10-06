@@ -9,53 +9,79 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { knowledgeBaseArticles as getKnowledgeBaseArticles } from "@/lib/data";
-import { Book, BrainCircuit, Loader2 } from "lucide-react";
+import { Book, BrainCircuit, Loader2, RefreshCw } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/use-translation";
+import { Ticket } from "@/lib/types";
 
 interface SuggestedArticlesProps {
-  incidentDescription: string;
+  ticket: Ticket;
+  onTicketUpdate: (ticket: Ticket) => void;
 }
 
 export function SuggestedArticles({
-  incidentDescription,
+  ticket,
+  onTicketUpdate,
 }: SuggestedArticlesProps) {
   const { t, locale } = useTranslation();
-  const [suggested, setSuggested] = useState<string[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const knowledgeBaseArticles = getKnowledgeBaseArticles(locale);
 
-  useEffect(() => {
-    const getSuggestions = async () => {
+  const getSuggestions = useCallback(
+    async (forceRefresh = false) => {
+      if (!forceRefresh && ticket.suggestedArticles && ticket.suggestedArticles.length > 0) {
+        return;
+      }
+      
       setIsLoading(true);
       try {
         const result = await suggestKnowledgeBaseArticles({
-          incidentDescription,
+          incidentDescription: ticket.description,
           knowledgeBaseArticles: knowledgeBaseArticles.map((a) => a.title),
         });
-        setSuggested(result.suggestedArticles);
+        
+        onTicketUpdate({
+          ...ticket,
+          suggestedArticles: result.suggestedArticles,
+        });
+
       } catch (error) {
         console.error("Failed to get suggestions:", error);
       } finally {
         setIsLoading(false);
       }
-    };
-    getSuggestions();
-  }, [incidentDescription, knowledgeBaseArticles]);
+    },
+    [ticket, onTicketUpdate, knowledgeBaseArticles]
+  );
+
+  useEffect(() => {
+    // Only fetch suggestions if they don't already exist
+    if (!ticket.suggestedArticles) {
+      getSuggestions();
+    }
+  }, [ticket.suggestedArticles, getSuggestions]);
+
+  const suggested = ticket.suggestedArticles || [];
 
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center gap-2">
-          <BrainCircuit className="w-6 h-6 text-primary" />
-          <div>
-            <CardTitle>{t('ai_suggested_articles')}</CardTitle>
-            <CardDescription>
-              {t('ai_suggested_articles_desc')}
-            </CardDescription>
-          </div>
+        <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+                <BrainCircuit className="w-6 h-6 text-primary" />
+                <div>
+                    <CardTitle>{t('ai_suggested_articles')}</CardTitle>
+                    <CardDescription>
+                    {t('ai_suggested_articles_desc')}
+                    </CardDescription>
+                </div>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => getSuggestions(true)} disabled={isLoading}>
+                <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
+                {t('reanalyze')}
+            </Button>
         </div>
       </CardHeader>
       <CardContent>
