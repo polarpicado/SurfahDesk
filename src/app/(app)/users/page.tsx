@@ -3,7 +3,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
-import { users as initialUsers } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -46,8 +45,7 @@ const newUserFormSchema = z.object({
 
 export default function UsersPage() {
   const { t } = useTranslation();
-  const { user: currentUser } = useAuth();
-  const [users, setUsers] = useState(initialUsers);
+  const { user: currentUser, users, addUser } = useAuth();
   const [isDialogOpen, setDialogOpen] = useState(false);
   const { toast } = useToast();
 
@@ -63,7 +61,7 @@ export default function UsersPage() {
 
   function onSubmit(values: z.infer<typeof newUserFormSchema>) {
     const newUser: User = {
-      id: `USR-${String(initialUsers.length + 1).padStart(3, '0')}`,
+      id: `USR-${String(users.length + 1).padStart(3, '0')}`,
       email: values.email,
       firstName: values.firstName || "",
       lastName: values.lastName || "",
@@ -74,11 +72,7 @@ export default function UsersPage() {
       mustChangePassword: true,
     };
 
-    // In a real app, this would be an API call.
-    // Here we just update the local state.
-    initialUsers.push(newUser); // Also update the source for other sessions
-    setUsers([...initialUsers]);
-
+    addUser(newUser);
 
     toast({
       title: "Usuario Creado",

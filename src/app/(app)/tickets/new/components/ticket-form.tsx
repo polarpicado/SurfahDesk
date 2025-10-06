@@ -33,7 +33,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
 import { useToast } from "@/hooks/use-toast";
-import { users, ticketCategories } from "@/lib/data";
+import { ticketCategories } from "@/lib/data";
 import { Ticket } from "@/lib/types";
 import { useEffect } from "react";
 
@@ -50,7 +50,7 @@ const formSchema = z.object({
 
 export function TicketForm({ ticket }: { ticket?: Ticket }) {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, users } = useAuth();
   const { toast } = useToast();
 
   const specialists = users.filter((u) => u.role === "specialist");
@@ -63,7 +63,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
       type: ticket?.type || "Requerimiento",
       category: ticket?.category || "",
       subcategory: ticket?.subcategory || "",
-      clientId: ticket?.requester.id || "", // Default to current user for new tickets
+      clientId: ticket?.requester.id || user?.id || "", // Default to current user for new tickets
       assigneeId: ticket?.assignee?.id || "",
       priority: ticket?.priority || "low",
       description: ticket?.description || "",
