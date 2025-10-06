@@ -52,25 +52,30 @@ export function MainNav({ className }: React.HTMLAttributes<HTMLElement>) {
   const { t } = useTranslation();
   const userRole = user?.role ?? "client";
 
+  const isSettingsActive = pathname.startsWith('/settings');
+
   return (
     <nav className={cn("flex-1", className)}>
       <SidebarMenu>
         {menuItemsConfig
           .filter((item) => item.roles.includes(userRole))
-          .map(({ href, icon: Icon, labelKey }) => (
-            <SidebarMenuItem key={href}>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === href}
-                tooltip={t(labelKey)}
-              >
-                <Link href={href}>
-                  <Icon />
-                  <span>{t(labelKey)}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          .map(({ href, icon: Icon, labelKey }) => {
+            const isActive = href === '/settings' ? isSettingsActive : pathname === href;
+            return (
+              <SidebarMenuItem key={href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive}
+                  tooltip={t(labelKey)}
+                >
+                  <Link href={href}>
+                    <Icon />
+                    <span>{t(labelKey)}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+        })}
       </SidebarMenu>
     </nav>
   );
