@@ -266,38 +266,158 @@ export const knowledgeBaseArticles = (locale: string) => locale === 'es' ? knowl
 
 
 export const ticketCategories = {
-    "Requerimiento": [
-      "Gestión de Cuentas/Accesos",
-      "Solicitud de Hardware",
-      "Solicitud de Software",
-      "Telefonía y Comunicaciones",
-      "Servicios de Red",
-      "Soporte de Impresión",
-      "Solicitud de Capacitación",
-      "Gestión de Información",
-      "Correo Electrónico",
-      "Servicios de Oficina",
-      "Bajas y Desvinculaciones",
-      "Administración de Servidores/Cloud",
-      "Consulta General",
-      "Requerimiento de Proyectos",
-      "Seguridad de la Información",
-    ],
-    "Incidente": [
-      "Fallo de Conexión de Red",
-      "Fallo de Aplicación Crítica",
-      "Problema de Correo Electrónico",
-      "Problemas de Hardware",
-      "Problemas de Impresión",
-      "Fallo de Periféricos",
-      "Incidentes de Seguridad",
-      "Problemas de Sistema Operativo",
-      "Problemas de Teléfono Fijo/IP",
-      "Fallo de Aplicación de Productividad",
-      "Incidente de Servidor/Cloud",
-      "Acceso y Autenticación",
-      "Fallo en Herramientas Colaborativas",
-      "Problemas en Puntos de Venta (POS)",
-      "Incidentes Recurrentes",
-    ],
-  };
+    "Requerimiento": {
+        "Gestión de Cuentas/Accesos": [
+            "Solicitud de nuevo usuario",
+            "Restablecimiento de contraseña",
+            "Modificación de permisos"
+        ],
+        "Solicitud de Hardware": [
+            "Computadora/Portátil",
+            "Periféricos (Monitor, teclado, mouse)",
+            "Dispositivo móvil"
+        ],
+        "Solicitud de Software": [
+            "Instalación de aplicación",
+            "Acceso a licencia",
+            "Actualización/Parche"
+        ],
+        "Telefonía y Comunicaciones": [
+            "Solicitud de extensión (Línea nueva)",
+            "Configuración de buzón de voz",
+            "Teléfono de conferencia (Reserva/Configuración)"
+        ],
+        "Servicios de Red": [
+            "Solicitud de Acceso VPN",
+            "Configuración de red (Puerto de red, IP estática)",
+            "Acceso a Carpeta Compartida"
+        ],
+        "Soporte de Impresión": [
+            "Nueva impresora (Configuración/Instalación)",
+            "Suministros (Tóner, papel)",
+            "Configuración en PC"
+        ],
+        "Solicitud de Capacitación": [
+            "Curso/Taller sobre Sistema",
+            "Sesión individual (Asesoría)",
+            "Material de ayuda (Guía, manual)"
+        ],
+        "Gestión de Información": [
+            "Solicitud de Informe o Data",
+            "Exportación de datos",
+            "Acceso a Base de Datos (Consulta específica)"
+        ],
+        "Correo Electrónico": [
+            "Creación/Modificación de Buzón compartido",
+            "Configuración en dispositivo móvil",
+            "Consulta de Reglas/Filtros"
+        ],
+        "Servicios de Oficina": [
+            "Solicitud de Mobiliario",
+            "Suministros de Oficina",
+            "Reserva de Sala de Reuniones"
+        ],
+        "Bajas y Desvinculaciones": [
+            "Baja de usuario (Terminación de cuenta)",
+            "Retiro de activos (Recolección de equipo)",
+            "Transferencia de información"
+        ],
+        "Administración de Servidores/Cloud": [
+            "Solicitud de Espacio de almacenamiento",
+            "Creación de máquina virtual (VM)",
+            "Ajuste de recursos (CPU/RAM)"
+        ],
+        "Consulta General": [
+            "Pregunta sobre política",
+            "Solicitud de estado (de otro ticket/proyecto)",
+            "Asesoramiento técnico"
+        ],
+        "Requerimiento de Proyectos": [
+            "Nueva funcionalidad (Sistema existente)",
+            "Implementación de software (Pequeña escala)",
+            "Análisis de viabilidad"
+        ],
+        "Seguridad de la Información": [
+            "Solicitud de Revisión de vulnerabilidad",
+            "Reporte de Phishing (Para análisis)",
+            "Dudas de política de seguridad"
+        ]
+    },
+    "Incidente": {
+        "Fallo de Conexión de Red": [
+            "Fallo de Internet (General)",
+            "Red Local (Cableado/WiFi)",
+            "Conexión VPN (Problemas de acceso)"
+        ],
+        "Fallo de Aplicación Crítica": [
+            "Sistema ERP/CRM caído",
+            "Error al ingresar",
+            "Funcionalidad clave (Módulo específico no funciona)"
+        ],
+        "Problema de Correo Electrónico": [
+            "No puedo enviar/recibir",
+            "Correo lleno",
+            "Bandeja de entrada no carga"
+        ],
+        "Problemas de Hardware": [
+            "Computadora no enciende",
+            "Rendimiento Lento (PC/Laptop)",
+            "Fallo de componentes (Disco duro, memoria)"
+        ],
+        "Problemas de Impresión": [
+            "Impresora no imprime (Bloqueada/Fuera de línea)",
+            "Calidad de impresión",
+            "Scanner no funciona"
+        ],
+        "Fallo de Periféricos": [
+            "Monitor sin imagen",
+            "Teclado/Mouse no responde",
+            "Auriculares/Webcam (Problemas de conexión)"
+        ],
+        "Incidentes de Seguridad": [
+            "Detección de Virus/Malware",
+            "Cuenta Bloqueada (Por intentos fallidos)",
+            "Alerta de Seguridad (Recibida por el usuario)"
+        ],
+        "Problemas de Sistema Operativo": [
+            "Pantalla azul (BSOD)",
+            "No carga (Se queda en logo)",
+            "Error al iniciar sesión (Local)"
+        ],
+        "Problemas de Teléfono Fijo/IP": [
+            "No hay tono",
+            "Llamadas caídas",
+            "Funcionalidades (Transferencia, desvío) no funcionan"
+        ],
+        "Fallo de Aplicación de Productividad": [
+            "Microsoft Office/Google Workspace (Error, se cierra)",
+            "Software de diseño (Bloqueo o lentitud)",
+            "Navegador (Crasheo o error)"
+        ],
+        "Incidente de Servidor/Cloud": [
+            "Servidor de Archivos no disponible",
+            "Servicio en la nube caído",
+            "Error de conexión con el servidor"
+        ],
+        "Acceso y Autenticación": [
+            "Bloqueo de Cuenta (En cualquier sistema)",
+            "Fallo en Doble Factor (2FA)",
+            "Problema con Certificado Digital"
+        ],
+        "Fallo en Herramientas Colaborativas": [
+            "Videoconferencia (Zoom, Teams, Meet) no funciona",
+            "Chat/Mensajería no disponible",
+            "Compartir pantalla fallido"
+        ],
+        "Problemas en Puntos de Venta (POS)": [
+            "Terminal de pago no funciona",
+            "Caja registradora con error",
+            "Impresora de tickets fallida"
+        ],
+        "Incidentes Recurrentes": [
+            "Problema que ya se reportó (Reapertura)",
+            "Problema intermitente (No constante)",
+            "Problema conocido (En espera de solución permanente)"
+        ]
+    }
+};

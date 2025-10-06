@@ -107,6 +107,8 @@
     "incident": "Incidente",
     "category": "Categoría",
     "select_category": "Seleccione una categoría",
+    "subcategory": "Subcategoría",
+    "select_subcategory": "Seleccione una subcategoría",
     "requester_auto_filled": "Este campo se completa automáticamente.",
     "select_client": "Seleccione un cliente",
     "company": "Compañía",

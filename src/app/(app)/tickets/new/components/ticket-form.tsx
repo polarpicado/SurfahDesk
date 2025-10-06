@@ -35,11 +35,13 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useToast } from "@/hooks/use-toast";
 import { users, ticketCategories } from "@/lib/data";
 import { Ticket } from "@/lib/types";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   title: z.string().min(1, "field_is_required"),
   type: z.enum(["Requerimiento", "Incidente"]),
   category: z.string().min(1, "field_is_required"),
+  subcategory: z.string().min(1, "field_is_required"),
   clientId: z.string().min(1, "field_is_required"),
   assigneeId: z.string().min(1, "field_is_required"),
   priority: z.enum(["low", "medium", "high", "urgent"]),
@@ -60,6 +62,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
       title: ticket?.title || "",
       type: ticket?.type || "Requerimiento",
       category: ticket?.category || "",
+      subcategory: ticket?.subcategory || "",
       clientId: ticket?.requester.id || "", // Default to current user for new tickets
       assigneeId: ticket?.assignee?.id || "",
       priority: ticket?.priority || "low",
@@ -68,7 +71,20 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
   });
 
   const ticketType = form.watch("type");
-  const categories = ticketCategories[ticketType] || [];
+  const selectedCategory = form.watch("category");
+
+  const categories = ticketType ? Object.keys(ticketCategories[ticketType]) : [];
+  const subcategories = (ticketType && selectedCategory && ticketCategories[ticketType][selectedCategory]) ? ticketCategories[ticketType][selectedCategory] : [];
+
+  useEffect(() => {
+    form.resetField("category");
+    form.resetField("subcategory");
+  }, [ticketType, form]);
+
+  useEffect(() => {
+    form.resetField("subcategory");
+  }, [selectedCategory, form]);
+
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     toast({
@@ -101,8 +117,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
               )}
             />
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField
+            <FormField
                 control={form.control}
                 name="type"
                 render={({ field }) => (
@@ -123,6 +138,8 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
                   </FormItem>
                 )}
               />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
                 name="category"
@@ -142,6 +159,28 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
                       </SelectContent>
                     </Select>
                     <FormMessage>{form.formState.errors.category && t(form.formState.errors.category.message || '')}</FormMessage>
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="subcategory"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('subcategory')}</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value} disabled={!selectedCategory}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t('select_subcategory')} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {subcategories.map((subcat) => (
+                           <SelectItem key={subcat} value={subcat}>{subcat}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage>{form.formState.errors.subcategory && t(form.formState.errors.subcategory.message || '')}</FormMessage>
                   </FormItem>
                 )}
               />
@@ -206,7 +245,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
                             ))}
                         </SelectContent>
                         </Select>
-                        <FormMessage>{form.formState.errors.assigneeId && t(form.formS.errors.assigneeId.message || '')}</FormMessage>
+                        <FormMessage>{form.formState.errors.assigneeId && t(form.formState.errors.assigneeId.message || '')}</FormMessage>
                     </FormItem>
                     )}
                 />

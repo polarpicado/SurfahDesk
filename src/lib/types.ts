@@ -29,6 +29,7 @@ export type Ticket = {
   updatedAt: string;
   type: TicketType;
   category: string;
+  subcategory?: string;
 };
 
 export type KnowledgeBaseArticle = {
