@@ -70,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return 'user-not-found';
     }
 
+    // This is the correct password for all users
     if (password !== 'contra') {
         return 'invalid-password';
     }
