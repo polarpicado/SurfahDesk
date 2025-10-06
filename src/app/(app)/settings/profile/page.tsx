@@ -43,10 +43,10 @@ import { Pen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const profileFormSchema = z.object({
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
-  area: z.string().min(1, "Area is required"),
-  position: z.string().min(1, "Position is required"),
+  firstName: z.string().optional(),
+  lastName: z.string().optional(),
+  area: z.string().optional(),
+  position: z.string().optional(),
 });
 
 const passwordFormSchema = z.object({
