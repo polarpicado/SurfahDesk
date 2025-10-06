@@ -1,6 +1,7 @@
+
 "use client";
 
-import { Book, Home, Settings, Ticket, Users } from "lucide-react";
+import { Book, Home, FileText, Ticket, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -39,10 +40,10 @@ const menuItemsConfig = [
     roles: ["admin"],
   },
   {
-    href: "/settings",
-    icon: Settings,
-    labelKey: "settings",
-    roles: ["admin", "specialist"],
+    href: "/logs",
+    icon: FileText,
+    labelKey: "logs",
+    roles: ["admin"],
   },
 ];
 
