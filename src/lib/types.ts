@@ -1,0 +1,31 @@
+export type UserRole = "admin" | "specialist" | "client";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
+  role: UserRole;
+};
+
+export type TicketStatus = "open" | "in-progress" | "resolved" | "closed";
+export type TicketPriority = "low" | "medium" | "high" | "urgent";
+
+export type Ticket = {
+  id: string;
+  title: string;
+  description: string;
+  status: TicketStatus;
+  priority: TicketPriority;
+  requester: User;
+  assignee?: User;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type KnowledgeBaseArticle = {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+};

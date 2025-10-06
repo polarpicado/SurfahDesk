@@ -1,0 +1,50 @@
+import { MainNav } from "@/components/main-nav";
+import { UserNav } from "@/components/user-nav";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+import { Search, Waves } from "lucide-react";
+import Link from "next/link";
+import { Input } from "@/components/ui/input";
+
+export default function AppLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2 p-2">
+            <div className="p-2 bg-primary rounded-lg text-primary-foreground">
+              <Waves className="w-6 h-6" />
+            </div>
+            <span className="text-lg font-bold font-headline">SurfaDesk</span>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <MainNav />
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <header className="flex items-center justify-between h-14 px-4 border-b">
+          <div className="flex items-center gap-4">
+            <SidebarTrigger className="md:hidden" />
+            <div className="relative hidden md:block">
+              <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input placeholder="Search..." className="pl-8 h-9" />
+            </div>
+          </div>
+          <UserNav />
+        </header>
+        <main className="flex-1 p-4 overflow-auto md:p-8">{children}</main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
