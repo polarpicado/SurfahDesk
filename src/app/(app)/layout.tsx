@@ -59,7 +59,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <div className="flex items-center gap-2 p-2">
+          <div className="flex items-center gap-2 p-2 group">
             <div className="p-2 bg-primary rounded-lg text-primary-foreground">
               <Waves className="w-6 h-6" />
             </div>
