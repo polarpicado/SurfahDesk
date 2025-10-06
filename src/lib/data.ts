@@ -56,11 +56,22 @@ export const users: User[] = [
     role: "client",
     mustChangePassword: false,
   },
+  {
+    id: 'USR-006',
+    email: "clientenuevo@surfadesk.com",
+    firstName: "",
+    lastName: "",
+    role: "client" as const,
+    avatarUrl: `https://picsum.photos/seed/clientenuevo@surfadesk.com/40/40`,
+    area: "",
+    position: "",
+    mustChangePassword: true,
+  }
 ];
 
 const tickets_en: Ticket[] = [
   {
-    id: "TKT-001",
+    id: "INC-000001",
     title: "Cannot login to the portal",
     description: "I'm trying to log into the customer portal, but I keep getting an 'Invalid Credentials' error even though I'm sure my password is correct. I have tried resetting my password, but I am not receiving the password reset email. Please help.",
     status: "open",
@@ -73,7 +84,7 @@ const tickets_en: Ticket[] = [
     category: "Acceso y Autenticación"
   },
   {
-    id: "TKT-002",
+    id: "RQ-000001",
     title: "Billing inquiry",
     description: "I have a question about my latest invoice. There is a charge I don't recognize. Can you please provide details on the 'Service Adjustment' fee?",
     status: "in-progress",
@@ -86,7 +97,7 @@ const tickets_en: Ticket[] = [
     category: "Consulta General"
   },
   {
-    id: "TKT-003",
+    id: "RQ-000002",
     title: "Feature request: Dark mode",
     description: "The application is great, but it would be even better with a dark mode option. It would be easier on the eyes, especially when working at night.",
     status: "open",
@@ -98,7 +109,7 @@ const tickets_en: Ticket[] = [
     category: "Requerimiento de Proyectos"
   },
   {
-    id: "TKT-004",
+    id: "INC-000002",
     title: "Printer not working",
     description: "The main office printer is not responding. I've tried restarting it and checking the connections, but it still won't print. The error message says 'Toner Low', but we just replaced the toner cartridge yesterday.",
     status: "resolved",
@@ -111,7 +122,7 @@ const tickets_en: Ticket[] = [
     category: "Problemas de Impresión"
   },
   {
-    id: "TKT-005",
+    id: "INC-000003",
     title: "Email sync issues",
     description: "My email client is not syncing new emails from the server. I haven't received any new messages in the last 2 hours. My internet connection is working fine for other applications.",
     status: "closed",
@@ -128,7 +139,7 @@ const tickets_en: Ticket[] = [
 
 const tickets_es: Ticket[] = [
     {
-      id: "TKT-001",
+      id: "INC-000001",
       title: "No puedo iniciar sesión en el portal",
       description: "Estoy intentando iniciar sesión en el portal de clientes, pero sigo recibiendo un error de 'Credenciales no válidas' aunque estoy seguro de que mi contraseña es correcta. He intentado restablecer mi contraseña, but I am not receiving the password reset email. Please help.",
       status: "open",
@@ -141,7 +152,7 @@ const tickets_es: Ticket[] = [
       category: "Acceso y Autenticación"
     },
     {
-      id: "TKT-002",
+      id: "RQ-000001",
       title: "Consulta de facturación",
       description: "Tengo una pregunta sobre mi última factura. Hay un cargo que no reconozco. ¿Pueden proporcionar detalles sobre el cargo de 'Ajuste de servicio'?",
       status: "in-progress",
@@ -154,7 +165,7 @@ const tickets_es: Ticket[] = [
       category: "Consulta General"
     },
     {
-      id: "TKT-003",
+      id: "RQ-000002",
       title: "Solicitud de función: Modo oscuro",
       description: "La aplicación es genial, pero sería aún mejor con una opción de modo oscuro. Sería más agradable a la vista, especialmente al trabajar de noche.",
       status: "open",
@@ -166,7 +177,7 @@ const tickets_es: Ticket[] = [
       category: "Requerimiento de Proyectos"
     },
     {
-      id: "TKT-004",
+      id: "INC-000002",
       title: "La impresora no funciona",
       description: "La impresora principal de la oficina no responde. He intentado reiniciarla y verificar las conexiones, pero sigue sin imprimir. El mensaje de error dice 'Tóner bajo', pero acabamos de reemplazar el cartucho de tóner ayer.",
       status: "resolved",
@@ -179,7 +190,7 @@ const tickets_es: Ticket[] = [
       category: "Problemas de Impresión"
     },
     {
-      id: "TKT-005",
+      id: "INC-000003",
       title: "Problemas de sincronización de correo electrónico",
       description: "Mi cliente de correo electrónico no está sincronizando los correos nuevos del servidor. No he recibido ningún mensaje nuevo en las últimas 2 horas. Mi conexión a internet funciona bien para otras aplicaciones.",
       status: "closed",
