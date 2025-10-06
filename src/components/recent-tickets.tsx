@@ -1,7 +1,11 @@
+"use client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { tickets } from "@/lib/data";
+import { useTranslation } from "@/hooks/use-translation";
+import { tickets as getTickets } from "@/lib/data";
 
 export function RecentTickets() {
+  const { locale } = useTranslation();
+  const tickets = getTickets(locale);
   const recentTickets = tickets.slice(0, 5);
 
   return (

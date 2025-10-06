@@ -4,7 +4,7 @@ import { OverviewChart } from "@/components/overview-chart";
 import { RecentTickets } from "@/components/recent-tickets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
-import { tickets } from "@/lib/data";
+import { tickets as getTickets } from "@/lib/data";
 import {
   Activity,
   AlertCircle,
@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const tickets = getTickets(locale);
   const totalTickets = tickets.length;
   const resolvedTickets = tickets.filter(
     (t) => t.status === "resolved" || t.status === "closed"
