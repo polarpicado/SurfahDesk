@@ -74,7 +74,7 @@ export function DataTable<TData extends { id: string }, TValue>({
         />
       </div>
       <div className="rounded-md border">
-        <Table style={{ width: table.getCenterTotalSize() }}>
+        <Table style={{ tableLayout: 'fixed', width: '100%' }}>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -82,7 +82,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                   return (
                     <TableHead 
                       key={header.id}
-                      style={{ width: header.getSize() }}
+                      style={{ width: `${header.getSize()}px` }}
                       className="relative"
                     >
                       {header.isPlaceholder
@@ -121,7 +121,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                             e.stopPropagation();
                         }
                       }}
-                      style={{ width: cell.column.getSize() }}
+                      style={{ width: `${cell.column.getSize()}px` }}
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
