@@ -1,4 +1,4 @@
-import type { User, Ticket, KnowledgeBaseArticle } from "@/lib/types";
+import type { User, Ticket, KnowledgeBaseArticle, Comment } from "@/lib/types";
 
 export const users: User[] = [
   {
@@ -75,6 +75,60 @@ export const users: User[] = [
   }
 ];
 
+const comments_es: Comment[] = [
+    {
+      id: "CMT-001",
+      author: users[3], // Charlie Brown (Client)
+      content: "Solo para confirmar, ya intenté reiniciar mi computadora. ¿Alguna otra idea?",
+      createdAt: "2024-07-20T10:05:00Z",
+      updatedAt: "2024-07-20T10:05:00Z",
+      isInternal: false,
+    },
+    {
+      id: "CMT-002",
+      author: users[1], // Alice Johnson (Specialist)
+      content: "Revisando los logs del servidor de autenticación. Parece que la cuenta está bloqueada temporalmente por demasiados intentos fallidos.",
+      createdAt: "2024-07-20T10:15:00Z",
+      updatedAt: "2024-07-20T10:15:00Z",
+      isInternal: true,
+    },
+    {
+      id: "CMT-003",
+      author: users[1], // Alice Johnson (Specialist)
+      content: "Hola Charlie, he desbloqueado tu cuenta. Por favor, intenta iniciar sesión de nuevo en 5 minutos. Si el problema persiste, avísame.",
+      createdAt: "2024-07-20T10:20:00Z",
+      updatedAt: "2024-07-20T10:20:00Z",
+      isInternal: false,
+    },
+];
+
+const comments_en: Comment[] = [
+    {
+      id: "CMT-001",
+      author: users[3], // Charlie Brown (Client)
+      content: "Just to confirm, I've already tried restarting my computer. Any other ideas?",
+      createdAt: "2024-07-20T10:05:00Z",
+      updatedAt: "2024-07-20T10:05:00Z",
+      isInternal: false,
+    },
+    {
+      id: "CMT-002",
+      author: users[1], // Alice Johnson (Specialist)
+      content: "Checking the authentication server logs. It seems the account is temporarily locked due to too many failed attempts.",
+      createdAt: "2024-07-20T10:15:00Z",
+      updatedAt: "2024-07-20T10:15:00Z",
+      isInternal: true,
+    },
+    {
+      id: "CMT-003",
+      author: users[1], // Alice Johnson (Specialist)
+      content: "Hi Charlie, I've unlocked your account. Please try logging in again in 5 minutes. If the issue persists, let me know.",
+      createdAt: "2024-07-20T10:20:00Z",
+      updatedAt: "2024-07-20T10:20:00Z",
+      isInternal: false,
+    },
+];
+
 const tickets_en: Ticket[] = [
   {
     id: "INC-000001",
@@ -87,7 +141,8 @@ const tickets_en: Ticket[] = [
     createdAt: "2024-07-20T10:00:00Z",
     updatedAt: "2024-07-20T10:00:00Z",
     type: "Incidente",
-    category: "Acceso y Autenticación"
+    category: "Acceso y Autenticación",
+    comments: comments_en,
   },
   {
     id: "RQ-000001",
@@ -155,7 +210,8 @@ const tickets_es: Ticket[] = [
       createdAt: "2024-07-20T10:00:00Z",
       updatedAt: "2024-07-20T10:00:00Z",
       type: "Incidente",
-      category: "Acceso y Autenticación"
+      category: "Acceso y Autenticación",
+      comments: comments_es,
     },
     {
       id: "RQ-000001",

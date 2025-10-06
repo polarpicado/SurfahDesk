@@ -2,7 +2,7 @@
 "use client";
 
 import { tickets as initialTickets } from "@/lib/data";
-import { Ticket } from "@/lib/types";
+import { Ticket, Comment } from "@/lib/types";
 import {
   createContext,
   useContext,
@@ -14,6 +14,7 @@ import {
 interface TicketContextType {
   tickets: Ticket[];
   addTicket: (ticket: Ticket) => void;
+  updateTicket: (ticket: Ticket) => void;
 }
 
 const TicketContext = createContext<TicketContextType | undefined>(undefined);
@@ -46,9 +47,13 @@ export function TicketProvider({ children }: { children: ReactNode }) {
         const freshTickets = initialTickets(document.documentElement.lang);
         setTickets(freshTickets);
         localStorage.setItem("tickets", JSON.stringify(freshTickets));
+      } else {
+        setTickets(parsedTickets);
       }
     } else {
-        setTickets(initialTickets(document.documentElement.lang));
+        const freshTickets = initialTickets(document.documentElement.lang)
+        setTickets(freshTickets);
+        localStorage.setItem("tickets", JSON.stringify(freshTickets));
     }
   }, []);
 
@@ -61,8 +66,16 @@ export function TicketProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  const updateTicket = (updatedTicket: Ticket) => {
+    setTickets(prevTickets => {
+        const updatedTickets = prevTickets.map(t => t.id === updatedTicket.id ? updatedTicket : t);
+        localStorage.setItem("tickets", JSON.stringify(updatedTickets));
+        return updatedTickets;
+    });
+  }
+
   return (
-    <TicketContext.Provider value={{ tickets, addTicket }}>
+    <TicketContext.Provider value={{ tickets, addTicket, updateTicket }}>
       {children}
     </TicketContext.Provider>
   );

@@ -126,7 +126,18 @@
     "edit_user": "Editar Usuario",
     "save_changes": "Guardar Cambios",
     "photo_url": "URL de la foto",
-    "leave_blank_to_keep": "Dejar en blanco para mantener la actual"
+    "leave_blank_to_keep": "Dejar en blanco para mantener la actual",
+    "comments": "Comentarios",
+    "add_comment": "Añadir Comentario",
+    "add_your_comment": "Añade tu comentario...",
+    "internal_note": "Nota Interna",
+    "internal_note_desc": "Solo visible para especialistas y administradores.",
+    "post_comment": "Publicar Comentario",
+    "cancel": "Cancelar",
+    "comment_posted": "Comentario Publicado",
+    "comment_updated": "Comentario Actualizado",
+    "comment_deleted": "Comentario Eliminado",
+    "confirm_deletion": "Confirmar Eliminación",
+    "confirm_delete_comment": "¿Estás seguro de que quieres eliminar este comentario? Esta acción no se puede deshacer.",
+    "internal": "Interno"
 }
-
-    

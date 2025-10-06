@@ -14,6 +14,7 @@ import { SuggestedArticles } from "./components/suggested-articles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/use-translation";
 import { useTicket } from "@/context/ticket-context";
+import { TicketComments } from "./components/ticket-comments";
 
 export default function TicketDetailPage({
   params,
@@ -21,7 +22,7 @@ export default function TicketDetailPage({
   params: { id: string };
 }) {
   const { t, locale } = useTranslation();
-  const { tickets } = useTicket();
+  const { tickets, updateTicket } = useTicket();
   const ticket = tickets.find(t => t.id === params.id);
 
   if (!ticket) {
@@ -48,6 +49,9 @@ export default function TicketDetailPage({
             <p className="text-muted-foreground">{ticket.description}</p>
           </CardContent>
         </Card>
+        
+        <TicketComments ticket={ticket} onTicketUpdate={updateTicket} />
+        
         <SuggestedArticles incidentDescription={ticket.description} />
       </div>
 

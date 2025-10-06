@@ -17,6 +17,14 @@ export type TicketStatus = "open" | "in-progress" | "resolved" | "closed" | "new
 export type TicketPriority = "low" | "medium" | "high" | "urgent";
 export type TicketType = "Requerimiento" | "Incidente";
 
+export type Comment = {
+  id: string;
+  author: User;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  isInternal: boolean;
+};
 
 export type Ticket = {
   id: string;
@@ -31,6 +39,7 @@ export type Ticket = {
   type: TicketType;
   category: string;
   subcategory?: string;
+  comments?: Comment[];
 };
 
 export type KnowledgeBaseArticle = {
@@ -39,5 +48,3 @@ export type KnowledgeBaseArticle = {
   content: string;
   category: string;
 };
-
-    

@@ -126,7 +126,18 @@
     "edit_user": "Edit User",
     "save_changes": "Save Changes",
     "photo_url": "Photo URL",
-    "leave_blank_to_keep": "Leave blank to keep current password"
+    "leave_blank_to_keep": "Leave blank to keep current password",
+    "comments": "Comments",
+    "add_comment": "Add Comment",
+    "add_your_comment": "Add your comment...",
+    "internal_note": "Internal Note",
+    "internal_note_desc": "Only visible to specialists and admins.",
+    "post_comment": "Post Comment",
+    "cancel": "Cancel",
+    "comment_posted": "Comment Posted",
+    "comment_updated": "Comment Updated",
+    "comment_deleted": "Comment Deleted",
+    "confirm_deletion": "Confirm Deletion",
+    "confirm_delete_comment": "Are you sure you want to delete this comment? This action cannot be undone.",
+    "internal": "Internal"
 }
-
-    
