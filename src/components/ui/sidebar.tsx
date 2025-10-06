@@ -57,7 +57,7 @@ const SidebarProvider = React.forwardRef<
 >(
   (
     {
-      defaultOpen = true,
+      defaultOpen,
       open: openProp,
       onOpenChange: setOpenProp,
       className,
@@ -70,9 +70,33 @@ const SidebarProvider = React.forwardRef<
     const isMobile = useIsMobile()
     const [openMobile, setOpenMobile] = React.useState(false)
 
+    const [hydrated, setHydrated] = React.useState(false)
+    React.useEffect(() => {
+        setHydrated(true)
+    }, [])
+
+    const getDefaultOpen = () => {
+        if (typeof window === 'undefined') return true;
+        if (isMobile) return false;
+        const cookieValue = document.cookie
+            .split("; ")
+            .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`))
+            ?.split("=")[1]
+        
+        return cookieValue ? cookieValue === 'true' : true
+    }
+    
     // This is the internal state of the sidebar.
     // We use openProp and setOpenProp for control from outside the component.
-    const [_open, _setOpen] = React.useState(defaultOpen)
+    const [_open, _setOpen] = React.useState(defaultOpen ?? getDefaultOpen())
+    
+    React.useEffect(() => {
+        if (hydrated) {
+            _setOpen(getDefaultOpen())
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isMobile, hydrated])
+
     const open = openProp ?? _open
     const setOpen = React.useCallback(
       (value: boolean | ((value: boolean) => boolean)) => {
@@ -128,6 +152,10 @@ const SidebarProvider = React.forwardRef<
       }),
       [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
     )
+
+    if (!hydrated) {
+        return null
+    }
 
     return (
       <SidebarContext.Provider value={contextValue}>
@@ -761,3 +789,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    
