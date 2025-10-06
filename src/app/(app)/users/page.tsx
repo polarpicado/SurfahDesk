@@ -38,8 +38,8 @@ import { User, UserRole } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 
 const newUserFormSchema = z.object({
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
+  firstName: z.string().optional(),
+  lastName: z.string().optional(),
   email: z.string().email(),
   role: z.enum(["specialist", "client"]),
 });
@@ -65,10 +65,10 @@ export default function UsersPage() {
     const newUser: User = {
       id: `USR-${String(users.length + 1).padStart(3, '0')}`,
       email: values.email,
-      firstName: values.firstName,
-      lastName: values.lastName,
+      firstName: values.firstName || "",
+      lastName: values.lastName || "",
       role: values.role as UserRole,
-      avatarUrl: `https://picsum.photos/seed/${values.firstName}/40/40`,
+      avatarUrl: `https://picsum.photos/seed/${values.email}/40/40`,
       area: "",
       position: "",
     };
@@ -80,7 +80,7 @@ export default function UsersPage() {
 
     toast({
       title: "Usuario Creado",
-      description: `El usuario ${newUser.firstName} ${newUser.lastName} ha sido creado.`,
+      description: `El usuario ${newUser.firstName || newUser.email} ha sido creado.`,
     });
 
     form.reset();
@@ -191,12 +191,12 @@ export default function UsersPage() {
                   <Avatar>
                     <AvatarImage src={user.avatarUrl} />
                     <AvatarFallback>
-                      {user.firstName.charAt(0)}
-                      {user.lastName.charAt(0)}
+                      {user.firstName ? user.firstName.charAt(0) : user.email.charAt(0)}
+                      {user.lastName ? user.lastName.charAt(0) : ''}
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-medium">{`${user.firstName} ${user.lastName}`}</p>
+                    <p className="font-medium">{`${user.firstName} ${user.lastName}`.trim() || user.email}</p>
                     <p className="text-sm text-muted-foreground">
                       {user.email}
                     </p>
