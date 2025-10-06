@@ -27,6 +27,8 @@ export function DataTableRowActions<TData extends { id: string }>({
   const { user } = useAuth();
   const canEdit = user?.role === 'admin' || user?.role === 'specialist';
 
+  if (user?.role === 'client') return null;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -39,21 +41,10 @@ export function DataTableRowActions<TData extends { id: string }>({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
-        <DropdownMenuItem asChild>
-          <Link href={`/tickets/${ticket.id}`}>
-            <Eye className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-            {t('view_ticket')}
-          </Link>
-        </DropdownMenuItem>
-        {canEdit && (
-            <DropdownMenuItem>
-                <Pen className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-                {t('edit')}
-            </DropdownMenuItem>
-        )}
+        {/* Row actions are temporarily removed per user request */}
         {user?.role === 'admin' && (
             <>
-                <DropdownMenuSeparator />
+                {/* <DropdownMenuSeparator /> */}
                 <DropdownMenuItem className="text-red-500 focus:text-red-500">
                 <Trash className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
                 {t('delete')}

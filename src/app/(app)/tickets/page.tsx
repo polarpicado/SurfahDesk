@@ -8,6 +8,7 @@ import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
 import { useTicket } from "@/context/ticket-context";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function TicketsPage() {
   const { user } = useAuth();
@@ -33,7 +34,11 @@ export default function TicketsPage() {
           </Link>
         </Button>
       </div>
-      <DataTable columns={columns} data={userTickets} />
+      <Card>
+        <CardContent>
+            <DataTable columns={columns} data={userTickets} />
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -44,6 +44,7 @@ export function DataTable<TData extends { id: string }, TValue>({
   const table = useReactTable({
     data,
     columns,
+    columnResizeMode: "onChange",
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
@@ -61,7 +62,7 @@ export function DataTable<TData extends { id: string }, TValue>({
   };
 
   return (
-    <div>
+    <div className="w-full">
       <div className="flex items-center py-4">
         <Input
           placeholder={t('filter_tickets_placeholder')}
@@ -73,19 +74,30 @@ export function DataTable<TData extends { id: string }, TValue>({
         />
       </div>
       <div className="rounded-md border">
-        <Table>
+        <Table style={{ width: table.getCenterTotalSize() }}>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead 
+                      key={header.id}
+                      style={{ width: header.getSize() }}
+                      className="relative"
+                    >
                       {header.isPlaceholder
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
                             header.getContext()
                           )}
+                       {header.column.getCanResize() && (
+                          <div
+                            onMouseDown={header.getResizeHandler()}
+                            onTouchStart={header.getResizeHandler()}
+                            className="absolute top-0 right-0 h-full w-1 cursor-col-resize select-none touch-none bg-border/50 hover:bg-border transition-colors opacity-0 hover:opacity-100"
+                          ></div>
+                        )}
                     </TableHead>
                   );
                 })}
@@ -102,11 +114,15 @@ export function DataTable<TData extends { id: string }, TValue>({
                   className="cursor-pointer"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} onClick={(e) => {
-                      if ((cell.column.id === 'actions')) {
-                        e.stopPropagation();
-                      }
-                    }}>
+                    <TableCell 
+                      key={cell.id} 
+                      onClick={(e) => {
+                        if (cell.column.id === 'actions') {
+                            e.stopPropagation();
+                        }
+                      }}
+                      style={{ width: cell.column.getSize() }}
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
