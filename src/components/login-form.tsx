@@ -60,7 +60,7 @@ export function LoginForm() {
               <FormControl>
                 <Input placeholder="admin@surfahdesk.com" {...field} />
               </FormControl>
-              <FormMessage>{form.formState.errors.email && t(form.formState.errors.email.message)}</FormMessage>
+              <FormMessage>{form.formState.errors.email && t(form.formState.errors.email.message || '')}</FormMessage>
             </FormItem>
           )}
         />
@@ -73,7 +73,7 @@ export function LoginForm() {
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
-              <FormMessage>{form.formState.errors.password && t(form.formState.errors.password.message)}</FormMessage>
+              <FormMessage>{form.formState.errors.password && t(form.formState.errors.password.message || '')}</FormMessage>
             </FormItem>
           )}
         />
