@@ -54,7 +54,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
   const { toast } = useToast();
 
   const specialists = users.filter((u) => u.role === "specialist");
-  const clients = users.filter((u) => u.role === "client");
+  const allUsers = users;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -205,7 +205,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            {clients.map(c => (
+                            {allUsers.map(c => (
                                 <SelectItem key={c.id} value={c.id}>{`${c.firstName} ${c.lastName}`.trim() || c.email}</SelectItem>
                             ))}
                         </SelectContent>
