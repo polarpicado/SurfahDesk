@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/context/auth-context";
 import type { Row } from "@tanstack/react-table";
 import { MoreHorizontal, Pen, Trash } from "lucide-react";
 import Link from "next/link";
@@ -22,6 +23,7 @@ export function DataTableRowActions<TData extends { id: string }>({
   t
 }: DataTableRowActionsProps<TData>) {
   const ticket = row.original;
+  const { user } = useAuth();
 
   return (
     <DropdownMenu>
@@ -42,11 +44,15 @@ export function DataTableRowActions<TData extends { id: string }>({
           <Pen className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
           {t('edit')}
         </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <Trash className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-          {t('delete')}
-        </DropdownMenuItem>
+        {user?.role === 'admin' && (
+            <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                <Trash className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
+                {t('delete')}
+                </DropdownMenuItem>
+            </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
