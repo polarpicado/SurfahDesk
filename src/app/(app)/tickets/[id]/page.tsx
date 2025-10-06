@@ -61,9 +61,9 @@ export default function TicketDetailPage({
               <div className="flex items-center gap-2">
                  <Avatar className="h-6 w-6">
                     <AvatarImage src={ticket.requester.avatarUrl} />
-                    <AvatarFallback>{ticket.requester.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{ticket.requester.firstName.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <span className="font-medium">{ticket.requester.name}</span>
+                <span className="font-medium">{`${ticket.requester.firstName} ${ticket.requester.lastName}`}</span>
               </div>
             </div>
             <Separator />
@@ -74,9 +74,9 @@ export default function TicketDetailPage({
                   <>
                     <Avatar className="h-6 w-6">
                         <AvatarImage src={ticket.assignee.avatarUrl} />
-                        <AvatarFallback>{ticket.assignee.name.charAt(0)}</AvatarFallback>
+                        <AvatarFallback>{ticket.assignee.firstName.charAt(0)}</AvatarFallback>
                     </Avatar>
-                    <span className="font-medium">{ticket.assignee.name}</span>
+                    <span className="font-medium">{`${ticket.assignee.firstName} ${ticket.assignee.lastName}`}</span>
                   </>
                 ) : (
                   <span className="font-medium text-muted-foreground">{t('unassigned')}</span>

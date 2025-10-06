@@ -2,7 +2,10 @@ export type UserRole = "admin" | "specialist" | "client";
 
 export type User = {
   id: string;
-  name: string;
+  firstName: string;
+  lastName: string;
+  area: string;
+  position: string;
   email: string;
   avatarUrl: string;
   role: UserRole;

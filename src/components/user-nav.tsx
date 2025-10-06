@@ -21,6 +21,7 @@ import { useAuth } from "@/context/auth-context";
 import { CreditCard, LogOut, User, Sun, Moon, Languages } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAppContext } from "@/context/app-context";
+import Link from "next/link";
 
 export function UserNav() {
   const { user, logout } = useAuth();
@@ -31,20 +32,22 @@ export function UserNav() {
     return null;
   }
 
+  const name = user.firstName ? `${user.firstName} ${user.lastName}` : user.email;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-9 w-9">
-            <AvatarImage src={user.avatarUrl} alt={`@${user.name}`} />
-            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+            <AvatarImage src={user.avatarUrl} alt={`@${name}`} />
+            <AvatarFallback>{name.charAt(0)}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user.name}</p>
+            <p className="text-sm font-medium leading-none">{name}</p>
             <p className="text-xs leading-none text-muted-foreground">
               {user.email}
             </p>
@@ -52,9 +55,11 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>
-            <User className="mr-2 h-4 w-4" />
-            <span>{t('profile')}</span>
+          <DropdownMenuItem asChild>
+            <Link href="/settings/profile">
+              <User className="mr-2 h-4 w-4" />
+              <span>{t('profile')}</span>
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <CreditCard className="mr-2 h-4 w-4" />

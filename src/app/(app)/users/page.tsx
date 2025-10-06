@@ -27,11 +27,11 @@ export default function UsersPage() {
                   <Avatar>
                     <AvatarImage src={user.avatarUrl} />
                     <AvatarFallback>
-                      {user.name.charAt(0)}
+                      {user.firstName.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-medium">{user.name}</p>
+                    <p className="font-medium">{`${user.firstName} ${user.lastName}`}</p>
                     <p className="text-sm text-muted-foreground">
                       {user.email}
                     </p>

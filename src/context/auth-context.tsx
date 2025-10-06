@@ -15,6 +15,7 @@ interface AuthContextType {
   user: User | null;
   login: (email: string) => void;
   logout: () => void;
+  updateUser: (user: User) => void;
   loading: boolean;
 }
 
@@ -50,9 +51,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
     router.push("/");
   };
+  
+  const updateUser = (updatedUser: User) => {
+    setUser(updatedUser);
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+  };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, logout, updateUser, loading }}>
       {children}
     </AuthContext.Provider>
   );

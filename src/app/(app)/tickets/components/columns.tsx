@@ -38,7 +38,7 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
     header: t('requester'),
     cell: ({ row }) => {
       const requester = row.getValue("requester") as Ticket["requester"];
-      return <div>{requester.name}</div>;
+      return <div>{`${requester.firstName} ${requester.lastName}`}</div>;
     },
   },
   {
@@ -91,7 +91,7 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
     header: t('assignee'),
     cell: ({ row }) => {
       const assignee = row.getValue("assignee") as Ticket["assignee"];
-      return <div>{assignee?.name ?? t('unassigned')}</div>;
+      return <div>{assignee ? `${assignee.firstName} ${assignee.lastName}`: t('unassigned')}</div>;
     },
   },
   {

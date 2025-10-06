@@ -19,12 +19,12 @@ export function RecentTickets() {
               data-ai-hint="person face"
             />
             <AvatarFallback>
-              {ticket.requester.name.split(" ").map((n) => n[0]).join("")}
+              {ticket.requester.firstName.charAt(0)}{ticket.requester.lastName.charAt(0)}
             </AvatarFallback>
           </Avatar>
           <div className="ml-4 space-y-1">
             <p className="text-sm font-medium leading-none">
-              {ticket.requester.name}
+              {`${ticket.requester.firstName} ${ticket.requester.lastName}`}
             </p>
             <p className="text-sm text-muted-foreground">
               {ticket.requester.email}

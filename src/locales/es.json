@@ -73,5 +73,21 @@
     "system": "Sistema",
     "logout": "Cerrar sesión",
     "knowledge_base": "Base de Conocimiento",
-    "users": "Usuarios"
+    "users": "Usuarios",
+    "edit_profile": "Editar Perfil",
+    "edit_profile_desc": "Actualiza tu información personal.",
+    "first_name": "Nombre",
+    "last_name": "Apellido",
+    "area": "Área",
+    "position": "Puesto",
+    "save": "Guardar",
+    "change_password": "Cambiar Contraseña",
+    "change_password_desc": "Actualiza la contraseña de tu cuenta.",
+    "current_password": "Contraseña Actual",
+    "new_password": "Nueva Contraseña",
+    "confirm_new_password": "Confirmar Nueva Contraseña",
+    "passwords_do_not_match": "Las contraseñas no coinciden",
+    "password_updated_successfully": "Contraseña actualizada correctamente",
+    "profile_updated_successfully": "Perfil actualizado correctamente",
+    "incorrect_current_password": "La contraseña actual es incorrecta"
 }
