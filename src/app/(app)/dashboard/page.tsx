@@ -1,8 +1,10 @@
+
 "use client";
 import { KpiCard } from "@/components/kpi-card";
 import { OverviewChart } from "@/components/overview-chart";
 import { RecentTickets } from "@/components/recent-tickets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
 import { tickets as getTickets } from "@/lib/data";
 import {
@@ -14,12 +16,15 @@ import {
 
 export default function DashboardPage() {
   const { t, locale } = useTranslation();
+  const { user } = useAuth();
   const tickets = getTickets(locale);
   const totalTickets = tickets.length;
   const resolvedTickets = tickets.filter(
     (t) => t.status === "resolved" || t.status === "closed"
   ).length;
   const openTickets = totalTickets - resolvedTickets;
+
+  const isAdminOrSpecialist = user?.role === 'admin' || user?.role === 'specialist';
 
   return (
     <div className="space-y-4">
@@ -52,8 +57,8 @@ export default function DashboardPage() {
           Icon={Clock}
         />
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4">
+      <div className={`grid gap-4 ${isAdminOrSpecialist ? 'md:grid-cols-2 lg:grid-cols-7' : ''}`}>
+        <Card className={isAdminOrSpecialist ? "col-span-4" : "col-span-full"}>
           <CardHeader>
             <CardTitle>{t('overview')}</CardTitle>
           </CardHeader>
@@ -61,14 +66,16 @@ export default function DashboardPage() {
             <OverviewChart />
           </CardContent>
         </Card>
-        <Card className="col-span-4 lg:col-span-3">
-          <CardHeader>
-            <CardTitle>{t('recent_tickets')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <RecentTickets />
-          </CardContent>
-        </Card>
+        {isAdminOrSpecialist && (
+            <Card className="col-span-4 lg:col-span-3">
+            <CardHeader>
+                <CardTitle>{t('recent_tickets')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <RecentTickets />
+            </CardContent>
+            </Card>
+        )}
       </div>
     </div>
   );
