@@ -1,4 +1,5 @@
 
+
 "use client";
 import { AuthProvider, useAuth } from "@/context/auth-context";
 import { useRouter } from "next/navigation";
@@ -16,10 +17,13 @@ import {
 import { Search, Waves } from "lucide-react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
+import { AppProvider, useAppContext } from "@/context/app-context";
+import { useTranslation } from "@/hooks/use-translation";
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -30,7 +34,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   if (loading || !user) {
     return (
       <div className="flex items-center justify-center h-screen">
-        Loading...
+        {t('loading')}...
       </div>
     );
   }
@@ -56,7 +60,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             <SidebarTrigger className="md:hidden" />
             <div className="relative hidden md:block">
               <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Search..." className="pl-8 h-9" />
+              <Input placeholder={`${t('search')}...`} className="pl-8 h-9" />
             </div>
           </div>
           <UserNav />
@@ -75,7 +79,9 @@ export default function AppLayout({
 }>) {
   return (
     <AuthProvider>
-      <AppLayoutContent>{children}</AppLayoutContent>
+      <AppProvider>
+        <AppLayoutContent>{children}</AppLayoutContent>
+      </AppProvider>
     </AuthProvider>
   );
 }

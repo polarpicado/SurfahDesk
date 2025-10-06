@@ -8,8 +8,9 @@ import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTableRowActions } from "./data-table-row-actions";
 import { useAuth } from "@/context/auth-context";
+import { useTranslation } from "@/hooks/use-translation";
 
-export const columns: ColumnDef<Ticket>[] = [
+export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
   {
     accessorKey: "id",
     header: ({ column }) => {
@@ -18,7 +19,7 @@ export const columns: ColumnDef<Ticket>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Ticket ID
+          {t('ticket_id')}
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
@@ -27,14 +28,14 @@ export const columns: ColumnDef<Ticket>[] = [
   },
   {
     accessorKey: "title",
-    header: "Title",
+    header: t('title'),
     cell: ({ row }) => (
       <div className="max-w-[300px] truncate">{row.getValue("title")}</div>
     ),
   },
   {
     accessorKey: "requester",
-    header: "Requester",
+    header: t('requester'),
     cell: ({ row }) => {
       const requester = row.getValue("requester") as Ticket["requester"];
       return <div>{requester.name}</div>;
@@ -42,7 +43,7 @@ export const columns: ColumnDef<Ticket>[] = [
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: t('status'),
     cell: ({ row }) => {
       const status = row.getValue("status") as string;
       return (
@@ -54,7 +55,7 @@ export const columns: ColumnDef<Ticket>[] = [
             "bg-gray-200 text-gray-800": status === "closed",
           })}
         >
-          {status}
+          {t(status)}
         </Badge>
       );
     },
@@ -64,7 +65,7 @@ export const columns: ColumnDef<Ticket>[] = [
   },
   {
     accessorKey: "priority",
-    header: "Priority",
+    header: t('priority'),
     cell: ({ row }) => {
       const priority = row.getValue("priority") as string;
       return (
@@ -77,7 +78,7 @@ export const columns: ColumnDef<Ticket>[] = [
             "border-gray-500 text-gray-400": priority === "low",
           })}
         >
-          {priority}
+          {t(priority)}
         </Badge>
       );
     },
@@ -87,18 +88,19 @@ export const columns: ColumnDef<Ticket>[] = [
   },
   {
     accessorKey: "assignee",
-    header: "Assignee",
+    header: t('assignee'),
     cell: ({ row }) => {
       const assignee = row.getValue("assignee") as Ticket["assignee"];
-      return <div>{assignee?.name ?? "Unassigned"}</div>;
+      return <div>{assignee?.name ?? t('unassigned')}</div>;
     },
   },
   {
     id: "actions",
     cell: function Actions({ row }) {
       const { user } = useAuth();
+      const { t } = useTranslation();
       if (user?.role === 'client') return null;
-      return <DataTableRowActions row={row} />;
+      return <DataTableRowActions row={row} t={t} />;
     },
   },
 ];

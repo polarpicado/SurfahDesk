@@ -8,11 +8,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { knowledgeBaseArticles } from "@/lib/data";
+import { knowledgeBaseArticles as getKnowledgeBaseArticles } from "@/lib/data";
 import { Book, BrainCircuit, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/hooks/use-translation";
 
 interface SuggestedArticlesProps {
   incidentDescription: string;
@@ -21,8 +22,10 @@ interface SuggestedArticlesProps {
 export function SuggestedArticles({
   incidentDescription,
 }: SuggestedArticlesProps) {
+  const { t, locale } = useTranslation();
   const [suggested, setSuggested] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const knowledgeBaseArticles = getKnowledgeBaseArticles(locale);
 
   useEffect(() => {
     const getSuggestions = async () => {
@@ -40,7 +43,7 @@ export function SuggestedArticles({
       }
     };
     getSuggestions();
-  }, [incidentDescription]);
+  }, [incidentDescription, knowledgeBaseArticles]);
 
   return (
     <Card>
@@ -48,9 +51,9 @@ export function SuggestedArticles({
         <div className="flex items-center gap-2">
           <BrainCircuit className="w-6 h-6 text-primary" />
           <div>
-            <CardTitle>AI Suggested Articles</CardTitle>
+            <CardTitle>{t('ai_suggested_articles')}</CardTitle>
             <CardDescription>
-              Relevant articles from the knowledge base.
+              {t('ai_suggested_articles_desc')}
             </CardDescription>
           </div>
         </div>
@@ -59,7 +62,7 @@ export function SuggestedArticles({
         {isLoading ? (
           <div className="flex items-center justify-center h-24">
             <Loader2 className="w-6 h-6 animate-spin text-primary" />
-            <p className="ml-2 text-muted-foreground">Analyzing ticket...</p>
+            <p className="ml-2 text-muted-foreground">{t('analyzing_ticket')}...</p>
           </div>
         ) : suggested.length > 0 ? (
           <ul className="space-y-2">
@@ -81,7 +84,7 @@ export function SuggestedArticles({
           </ul>
         ) : (
           <p className="text-center text-muted-foreground">
-            No relevant articles found.
+            {t('no_relevant_articles_found')}
           </p>
         )}
       </CardContent>

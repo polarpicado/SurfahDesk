@@ -1,3 +1,4 @@
+"use client";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -11,13 +12,21 @@ import { tickets } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { SuggestedArticles } from "./components/suggested-articles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useTranslation } from "@/hooks/use-translation";
+import { Ticket } from "@/lib/types";
+
+function findTicket(id: string, locale: string): Ticket | undefined {
+    const allTickets = tickets(locale);
+    return allTickets.find(t => t.id === id);
+}
 
 export default function TicketDetailPage({
   params,
 }: {
   params: { id: string };
 }) {
-  const ticket = tickets.find((t) => t.id === params.id);
+  const { t, locale } = useTranslation();
+  const ticket = findTicket(params.id, locale);
 
   if (!ticket) {
     notFound();
@@ -31,11 +40,11 @@ export default function TicketDetailPage({
             <div className="flex items-start justify-between">
                 <div>
                     <CardTitle className="font-headline text-2xl">{ticket.title}</CardTitle>
-                    <CardDescription>Ticket ID: {ticket.id}</CardDescription>
+                    <CardDescription>{t('ticket_id')}: {ticket.id}</CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Badge variant="secondary">{ticket.status}</Badge>
-                    <Badge variant="outline">{ticket.priority}</Badge>
+                    <Badge variant="secondary">{t(ticket.status)}</Badge>
+                    <Badge variant="outline">{t(ticket.priority)}</Badge>
                 </div>
             </div>
           </CardHeader>
@@ -49,11 +58,11 @@ export default function TicketDetailPage({
       <div className="space-y-6 lg:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>Details</CardTitle>
+            <CardTitle>{t('details')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Requester</span>
+              <span className="text-muted-foreground">{t('requester')}</span>
               <div className="flex items-center gap-2">
                  <Avatar className="h-6 w-6">
                     <AvatarImage src={ticket.requester.avatarUrl} />
@@ -64,7 +73,7 @@ export default function TicketDetailPage({
             </div>
             <Separator />
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Assignee</span>
+              <span className="text-muted-foreground">{t('assignee')}</span>
               <div className="flex items-center gap-2">
                 {ticket.assignee ? (
                   <>
@@ -75,20 +84,20 @@ export default function TicketDetailPage({
                     <span className="font-medium">{ticket.assignee.name}</span>
                   </>
                 ) : (
-                  <span className="font-medium text-muted-foreground">Unassigned</span>
+                  <span className="font-medium text-muted-foreground">{t('unassigned')}</span>
                 )}
               </div>
             </div>
             <Separator />
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Created At</span>
+              <span className="text-muted-foreground">{t('created_at')}</span>
               <span className="font-medium">
                 {new Date(ticket.createdAt).toLocaleString()}
               </span>
             </div>
             <Separator />
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Last Updated</span>
+              <span className="text-muted-foreground">{t('last_updated')}</span>
               <span className="font-medium">
                 {new Date(ticket.updatedAt).toLocaleString()}
               </span>

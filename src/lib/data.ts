@@ -38,7 +38,7 @@ export const users: User[] = [
   },
 ];
 
-export const tickets: Ticket[] = [
+const tickets_en: Ticket[] = [
   {
     id: "TKT-001",
     title: "Cannot login to the portal",
@@ -95,7 +95,68 @@ export const tickets: Ticket[] = [
   },
 ];
 
-export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
+
+const tickets_es: Ticket[] = [
+    {
+      id: "TKT-001",
+      title: "No puedo iniciar sesión en el portal",
+      description: "Estoy intentando iniciar sesión en el portal de clientes, pero sigo recibiendo un error de 'Credenciales no válidas' aunque estoy seguro de que mi contraseña es correcta. He intentado restablecer mi contraseña, but I am not receiving the password reset email. Please help.",
+      status: "open",
+      priority: "high",
+      requester: users[3],
+      assignee: users[1],
+      createdAt: "2024-07-20T10:00:00Z",
+      updatedAt: "2024-07-20T10:00:00Z",
+    },
+    {
+      id: "TKT-002",
+      title: "Consulta de facturación",
+      description: "Tengo una pregunta sobre mi última factura. Hay un cargo que no reconozco. ¿Pueden proporcionar detalles sobre el cargo de 'Ajuste de servicio'?",
+      status: "in-progress",
+      priority: "medium",
+      requester: users[4],
+      assignee: users[2],
+      createdAt: "2024-07-19T14:30:00Z",
+      updatedAt: "2024-07-20T11:00:00Z",
+    },
+    {
+      id: "TKT-003",
+      title: "Solicitud de función: Modo oscuro",
+      description: "La aplicación es genial, pero sería aún mejor con una opción de modo oscuro. Sería más agradable a la vista, especialmente al trabajar de noche.",
+      status: "open",
+      priority: "low",
+      requester: users[3],
+      createdAt: "2024-07-19T09:00:00Z",
+      updatedAt: "2024-07-19T09:00:00Z",
+    },
+    {
+      id: "TKT-004",
+      title: "La impresora no funciona",
+      description: "La impresora principal de la oficina no responde. He intentado reiniciarla y verificar las conexiones, pero sigue sin imprimir. El mensaje de error dice 'Tóner bajo', pero acabamos de reemplazar el cartucho de tóner ayer.",
+      status: "resolved",
+      priority: "high",
+      requester: users[4],
+      assignee: users[1],
+      createdAt: "2024-07-18T11:00:00Z",
+      updatedAt: "2024-07-18T16:45:00Z",
+    },
+    {
+      id: "TKT-005",
+      title: "Problemas de sincronización de correo electrónico",
+      description: "Mi cliente de correo electrónico no está sincronizando los correos nuevos del servidor. No he recibido ningún mensaje nuevo en las últimas 2 horas. Mi conexión a internet funciona bien para otras aplicaciones.",
+      status: "closed",
+      priority: "urgent",
+      requester: users[3],
+      assignee: users[2],
+      createdAt: "2024-07-17T15:00:00Z",
+      updatedAt: "2024-07-17T18:00:00Z",
+    },
+  ];
+
+export const tickets = (locale: string) => locale === 'es' ? tickets_es : tickets_en;
+
+
+const knowledgeBaseArticles_en: KnowledgeBaseArticle[] = [
     {
       id: "KB-001",
       title: "How to Reset Your Password",
@@ -127,3 +188,38 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
       category: "Account Management",
     },
   ];
+
+const knowledgeBaseArticles_es: KnowledgeBaseArticle[] = [
+    {
+        id: "KB-001",
+        title: "Cómo restablecer su contraseña",
+        content: "Si ha olvidado su contraseña, puede restablecerla haciendo clic en el enlace 'Olvidé mi contraseña' en la página de inicio de sesión. Recibirá un correo electrónico con instrucciones sobre cómo crear una nueva contraseña.",
+        category: "Gestión de cuentas",
+    },
+    {
+        id: "KB-002",
+        title: "Entender su factura",
+        content: "Este artículo explica las diferentes secciones de su factura, incluidos los cargos por servicio, ajustes e impuestos. Si tiene preguntas específicas, comuníquese con nuestro departamento de facturación.",
+        category: "Facturación",
+    },
+    {
+        id: "KB-003",
+        title: "Solución de problemas de conexión de la impresora",
+        content: "Si su impresora no responde, primero verifique que esté encendida y conectada a la red. Reiniciar tanto su computadora como la impresora a menudo puede resolver el problema. Además, asegúrese de que esté instalado el controlador de impresora correcto.",
+        category: "Hardware",
+    },
+    {
+        id: "KB-004",
+        title: "Solución de problemas de sincronización de correo electrónico",
+        content: "Las causas comunes de los problemas de sincronización de correo electrónico incluyen una configuración incorrecta del servidor, software de cliente desactualizado o cortafuegos de red. Verifique la configuración de su cuenta (IMAP/POP3) y asegúrese de que su cliente de correo electrónico esté actualizado.",
+        category: "Software",
+    },
+    {
+        id: "KB-005",
+        title: "El correo electrónico de restablecimiento de contraseña no llega",
+        content: "Si no recibe el correo electrónico de restablecimiento de contraseña, revise su carpeta de correo no deseado o spam. Además, asegúrese de haber ingresado la dirección de correo electrónico correcta asociada con su cuenta. El correo electrónico puede tardar unos minutos en llegar.",
+        category: "Gestión de cuentas",
+    },
+];
+
+export const knowledgeBaseArticles = (locale: string) => locale === 'es' ? knowledgeBaseArticles_es : knowledgeBaseArticles_en;

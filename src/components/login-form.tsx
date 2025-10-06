@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/auth-context";
 import { Alert, AlertDescription } from "./ui/alert";
+import { useTranslation } from "@/hooks/use-translation";
 
 const formSchema = z.object({
   email: z.string().email(),
@@ -23,6 +24,8 @@ const formSchema = z.object({
 
 export function LoginForm() {
   const { login } = useAuth();
+  const { t } = useTranslation();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -35,7 +38,7 @@ export function LoginForm() {
     if (values.password === 'contra') {
         login(values.email);
     } else {
-        form.setError("root", { message: "Invalid password. Hint: it's 'contra'." });
+        form.setError("root", { message: t('login_error_hint') });
     }
   }
 
@@ -52,7 +55,7 @@ export function LoginForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('email')}</FormLabel>
               <FormControl>
                 <Input placeholder="admin@surfadesk.com" {...field} />
               </FormControl>
@@ -65,7 +68,7 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t('password')}</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -74,7 +77,7 @@ export function LoginForm() {
           )}
         />
         <Button type="submit" className="w-full">
-          Login
+          {t('login')}
         </Button>
       </form>
     </Form>

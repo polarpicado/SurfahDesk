@@ -11,36 +11,37 @@ import {
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/auth-context";
+import { useTranslation } from "@/hooks/use-translation";
 
-const menuItems = [
+const menuItemsConfig = [
   {
     href: "/dashboard",
     icon: Home,
-    label: "Dashboard",
+    labelKey: "dashboard",
     roles: ["admin", "specialist", "client"],
   },
   {
     href: "/tickets",
     icon: Ticket,
-    label: "Tickets",
+    labelKey: "tickets",
     roles: ["admin", "specialist", "client"],
   },
   {
     href: "/knowledge-base",
     icon: Book,
-    label: "Knowledge Base",
+    labelKey: "knowledge_base",
     roles: ["admin", "specialist", "client"],
   },
   {
     href: "/users",
     icon: Users,
-    label: "Users",
+    labelKey: "users",
     roles: ["admin"],
   },
   {
     href: "/settings",
     icon: Settings,
-    label: "Settings",
+    labelKey: "settings",
     roles: ["admin", "specialist"],
   },
 ];
@@ -48,23 +49,24 @@ const menuItems = [
 export function MainNav({ className }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
   const { user } = useAuth();
+  const { t } = useTranslation();
   const userRole = user?.role ?? "client";
 
   return (
     <nav className={cn("flex-1", className)}>
       <SidebarMenu>
-        {menuItems
+        {menuItemsConfig
           .filter((item) => item.roles.includes(userRole))
-          .map(({ href, icon: Icon, label }) => (
+          .map(({ href, icon: Icon, labelKey }) => (
             <SidebarMenuItem key={href}>
               <SidebarMenuButton
                 asChild
                 isActive={pathname === href}
-                tooltip={label}
+                tooltip={t(labelKey)}
               >
                 <Link href={href}>
                   <Icon />
-                  <span>{label}</span>
+                  <span>{t(labelKey)}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

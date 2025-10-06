@@ -1,3 +1,4 @@
+"use client";
 import {
   Accordion,
   AccordionContent,
@@ -5,9 +6,25 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslation } from "@/hooks/use-translation";
 import { knowledgeBaseArticles } from "@/lib/data";
 
-const faqs = [
+const faqsData = {
+  es: [
+      {
+        question: "¿Cómo envío un nuevo ticket?",
+        answer: "Puede enviar un nuevo ticket navegando a la página 'Tickets' y haciendo clic en el botón 'Nuevo Ticket'. Complete los campos requeridos y haga clic en 'Enviar'.",
+      },
+      {
+        question: "¿Cuáles son las horas de soporte?",
+        answer: "Nuestro equipo de soporte está disponible de 9 AM a 5 PM, de lunes a viernes. Las solicitudes urgentes fuera de este horario serán atendidas por nuestro equipo de guardia.",
+      },
+      {
+        question: "¿Cómo puedo verificar el estado de mi ticket?",
+        answer: "Puede ver el estado de todos sus tickets enviados en la página 'Tickets'. El estado se indicará con una insignia junto a cada ticket.",
+      }
+  ],
+  en: [
     {
       question: "How do I submit a new ticket?",
       answer: "You can submit a new ticket by navigating to the 'Tickets' page and clicking the 'New Ticket' button. Fill out the required fields and click 'Submit'.",
@@ -20,18 +37,23 @@ const faqs = [
       question: "How can I check the status of my ticket?",
       answer: "You can view the status of all your submitted tickets on the 'Tickets' page. The status will be indicated by a badge next to each ticket.",
     }
-]
+  ]
+}
+
 
 export default function KnowledgeBasePage() {
+  const { t, locale } = useTranslation();
+  const faqs = faqsData[locale as keyof typeof faqsData] || faqsData.en;
+
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-bold tracking-tight font-headline">
-        Knowledge Base & FAQs
+        {t('knowledge_base_faqs')}
       </h1>
       
       <Card>
         <CardHeader>
-            <CardTitle>Frequently Asked Questions</CardTitle>
+            <CardTitle>{t('faqs')}</CardTitle>
         </CardHeader>
         <CardContent>
         <Accordion type="single" collapsible className="w-full">
@@ -47,10 +69,10 @@ export default function KnowledgeBasePage() {
 
       <Card>
         <CardHeader>
-            <CardTitle>Documentation Articles</CardTitle>
+            <CardTitle>{t('documentation_articles')}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
-            {knowledgeBaseArticles.map((article) => (
+            {knowledgeBaseArticles(locale).map((article) => (
                 <Card key={article.id} id={article.id} className="pt-6">
                     <CardContent>
                         <h3 className="font-semibold">{article.title}</h3>

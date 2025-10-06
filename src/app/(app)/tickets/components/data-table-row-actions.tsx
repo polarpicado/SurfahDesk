@@ -14,10 +14,12 @@ import Link from "next/link";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
+  t: (key: string) => string;
 }
 
 export function DataTableRowActions<TData extends { id: string }>({
   row,
+  t
 }: DataTableRowActionsProps<TData>) {
   const ticket = row.original;
 
@@ -29,21 +31,21 @@ export function DataTableRowActions<TData extends { id: string }>({
           className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
         >
           <MoreHorizontal className="h-4 w-4" />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">{t('open_menu')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
         <DropdownMenuItem asChild>
-          <Link href={`/tickets/${ticket.id}`}>View Ticket</Link>
+          <Link href={`/tickets/${ticket.id}`}>{t('view_ticket')}</Link>
         </DropdownMenuItem>
         <DropdownMenuItem>
           <Pen className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-          Edit
+          {t('edit')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <Trash className="mr-2 h-3.5 w-3.5 text-muted-foreground/70" />
-          Delete
+          {t('delete')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

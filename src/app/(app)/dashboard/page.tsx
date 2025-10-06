@@ -1,7 +1,9 @@
+"use client";
 import { KpiCard } from "@/components/kpi-card";
 import { OverviewChart } from "@/components/overview-chart";
 import { RecentTickets } from "@/components/recent-tickets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslation } from "@/hooks/use-translation";
 import { tickets } from "@/lib/data";
 import {
   Activity,
@@ -11,6 +13,7 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
+  const { t } = useTranslation();
   const totalTickets = tickets.length;
   const resolvedTickets = tickets.filter(
     (t) => t.status === "resolved" || t.status === "closed"
@@ -20,38 +23,38 @@ export default function DashboardPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold tracking-tight font-headline">
-        Dashboard
+        {t('dashboard')}
       </h1>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <KpiCard
-          title="Total Tickets"
+          title={t('total_tickets')}
           value={totalTickets.toString()}
-          description="All time tickets"
+          description={t('all_time_tickets')}
           Icon={Activity}
         />
         <KpiCard
-          title="Resolved Tickets"
+          title={t('resolved_tickets')}
           value={resolvedTickets.toString()}
-          description="+12% from last month"
+          description={t('resolved_tickets_desc')}
           Icon={CheckCircle}
         />
         <KpiCard
-          title="Open Tickets"
+          title={t('open_tickets')}
           value={openTickets.toString()}
-          description="Awaiting specialist response"
+          description={t('open_tickets_desc')}
           Icon={AlertCircle}
         />
         <KpiCard
-          title="Avg. Resolution Time"
-          value="2.5 hours"
-          description="-5% from last month"
+          title={t('avg_resolution_time')}
+          value={t('avg_resolution_time_value')}
+          description={t('avg_resolution_time_desc')}
           Icon={Clock}
         />
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="col-span-4">
           <CardHeader>
-            <CardTitle>Overview</CardTitle>
+            <CardTitle>{t('overview')}</CardTitle>
           </CardHeader>
           <CardContent className="pl-2">
             <OverviewChart />
@@ -59,7 +62,7 @@ export default function DashboardPage() {
         </Card>
         <Card className="col-span-4 lg:col-span-3">
           <CardHeader>
-            <CardTitle>Recent Tickets</CardTitle>
+            <CardTitle>{t('recent_tickets')}</CardTitle>
           </CardHeader>
           <CardContent>
             <RecentTickets />
