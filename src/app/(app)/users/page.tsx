@@ -1,4 +1,5 @@
 
+
 "use client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -36,24 +37,41 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { User, UserRole } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
+import { hashPassword } from "@/lib/auth";
 
 const userFormSchema = z.object({
   firstName: z.string().optional(),
   lastName: z.string().optional(),
   email: z.string().email(),
   role: z.enum(["specialist", "client", "admin"]),
-  avatarUrl: z.string().url().optional(),
+  avatarUrl: z.string().url().optional().or(z.literal('')),
   area: z.string().optional(),
   position: z.string().optional(),
+  password: z.string().optional(),
+  confirmPassword: z.string().optional(),
+}).refine(data => {
+    if (data.password && data.password.length > 0) {
+        return data.password.length >= 6;
+    }
+    return true;
+}, {
+    message: "password_min_length",
+    path: ["password"],
+}).refine(data => data.password === data.confirmPassword, {
+    message: "passwords_do_not_match",
+    path: ["confirmPassword"],
 });
 
-function UserForm({ user, onFormSubmit }: { user?: User; onFormSubmit: (values: z.infer<typeof userFormSchema>) => void; }) {
+
+function UserForm({ user, onFormSubmit }: { user?: User; onFormSubmit: (values: z.infer<typeof userFormSchema>, id?: string) => void; }) {
   const { t } = useTranslation();
   const form = useForm<z.infer<typeof userFormSchema>>({
     resolver: zodResolver(userFormSchema),
     defaultValues: user ? {
         ...user,
         avatarUrl: user.avatarUrl || '',
+        password: '',
+        confirmPassword: '',
     } : {
       firstName: "",
       lastName: "",
@@ -62,12 +80,18 @@ function UserForm({ user, onFormSubmit }: { user?: User; onFormSubmit: (values: 
       avatarUrl: "",
       area: "",
       position: "",
+      password: "",
+      confirmPassword: ""
     },
   });
 
+  const onSubmit = (values: z.infer<typeof userFormSchema>) => {
+    onFormSubmit(values, user?.id);
+  }
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onFormSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <FormField
             control={form.control}
@@ -144,6 +168,43 @@ function UserForm({ user, onFormSubmit }: { user?: User; onFormSubmit: (values: 
             </FormItem>
           )}
         />
+        
+        {user && (
+            <div className="space-y-4 pt-4 border-t">
+                <p className="text-sm font-medium text-muted-foreground">{t('change_password')}</p>
+                <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>{t('new_password')}</FormLabel>
+                        <FormControl>
+                            <Input type="password" {...field} placeholder={t('leave_blank_to_keep')} />
+                        </FormControl>
+                        <FormMessage>
+                            {form.formState.errors.password && t(form.formState.errors.password.message || '')}
+                        </FormMessage>
+                        </FormItem>
+                    )}
+                />
+                 <FormField
+                    control={form.control}
+                    name="confirmPassword"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>{t('confirm_new_password')}</FormLabel>
+                        <FormControl>
+                            <Input type="password" {...field} />
+                        </FormControl>
+                        <FormMessage>
+                            {form.formState.errors.confirmPassword && t(form.formState.errors.confirmPassword.message || '')}
+                        </FormMessage>
+                        </FormItem>
+                    )}
+                />
+            </div>
+        )}
+
         <Button type="submit" className="w-full">{user ? t('save_changes') : t('create_user')}</Button>
       </form>
     </Form>
@@ -168,6 +229,7 @@ export default function UsersPage() {
       area: values.area || "",
       position: values.position || "",
       mustChangePassword: true,
+      password: hashPassword("contra"), // Default password for new users
     };
 
     addUser(newUser);
@@ -180,13 +242,15 @@ export default function UsersPage() {
     setNewUserDialogOpen(false);
   }
 
-  function handleEditUserSubmit(values: z.infer<typeof userFormSchema>) {
-    if (!editingUser) return;
+  function handleEditUserSubmit(values: z.infer<typeof userFormSchema>, id?: string) {
+    const userToUpdate = users.find(u => u.id === id);
+    if (!userToUpdate) return;
 
     const updatedUser: User = {
-        ...editingUser,
+        ...userToUpdate,
         ...values,
-        avatarUrl: values.avatarUrl || editingUser.avatarUrl,
+        avatarUrl: values.avatarUrl || userToUpdate.avatarUrl,
+        password: values.password ? hashPassword(values.password) : userToUpdate.password,
     };
 
     updateUser(updatedUser);
@@ -274,3 +338,5 @@ export default function UsersPage() {
     </div>
   );
 }
+
+    

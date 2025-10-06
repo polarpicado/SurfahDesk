@@ -39,3 +39,5 @@ export type KnowledgeBaseArticle = {
   content: string;
   category: string;
 };
+
+    

@@ -125,5 +125,8 @@
     "invalid_password": "Invalid password.",
     "edit_user": "Edit User",
     "save_changes": "Save Changes",
-    "photo_url": "Photo URL"
+    "photo_url": "Photo URL",
+    "leave_blank_to_keep": "Leave blank to keep current password"
 }
+
+    

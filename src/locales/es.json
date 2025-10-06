@@ -125,5 +125,8 @@
     "invalid_password": "Contraseña no válida.",
     "edit_user": "Editar Usuario",
     "save_changes": "Guardar Cambios",
-    "photo_url": "URL de la foto"
+    "photo_url": "URL de la foto",
+    "leave_blank_to_keep": "Dejar en blanco para mantener la actual"
 }
+
+    
