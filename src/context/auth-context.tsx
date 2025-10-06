@@ -1,3 +1,4 @@
+
 "use client";
 
 import { users as initialUsers } from "@/lib/data";
@@ -25,7 +26,13 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [users, setUsers] = useState<User[]>(initialUsers);
+  const [users, setUsers] = useState<User[]>(() => {
+      if (typeof window === 'undefined') {
+        return initialUsers;
+      }
+      const storedUsers = localStorage.getItem("users");
+      return storedUsers ? JSON.parse(storedUsers) : initialUsers;
+  });
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -35,12 +42,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
-    // Note: We don't persist the full user list to localStorage for this simulation
+    
+    const storedUsers = localStorage.getItem("users");
+    if (storedUsers) {
+        setUsers(JSON.parse(storedUsers));
+    } else {
+        setUsers(initialUsers);
+    }
     setLoading(false);
   }, []);
 
   const addUser = (newUser: User) => {
-    setUsers(prevUsers => [...prevUsers, newUser]);
+    setUsers(prevUsers => {
+        const updatedUsers = [...prevUsers, newUser];
+        localStorage.setItem("users", JSON.stringify(updatedUsers));
+        return updatedUsers;
+    });
   }
 
   const login = (email: string) => {
@@ -63,7 +80,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updateUser = (updatedUser: User) => {
     setUser(updatedUser);
     localStorage.setItem("user", JSON.stringify(updatedUser));
-    setUsers(prevUsers => prevUsers.map(u => u.id === updatedUser.id ? updatedUser : u));
+    setUsers(prevUsers => {
+        const updatedUsers = prevUsers.map(u => u.id === updatedUser.id ? updatedUser : u)
+        localStorage.setItem("users", JSON.stringify(updatedUsers));
+        return updatedUsers;
+    });
   };
 
   return (
