@@ -4,7 +4,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,15 +22,31 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
 import { useToast } from "@/hooks/use-toast";
+import { Pen } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 const profileFormSchema = z.object({
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  area: z.string().min(1),
-  position: z.string().min(1),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  area: z.string().min(1, "Area is required"),
+  position: z.string().min(1, "Position is required"),
 });
 
 const passwordFormSchema = z.object({
@@ -42,10 +58,36 @@ const passwordFormSchema = z.object({
     path: ["confirmPassword"],
 });
 
+const roleEmojis: { [key: string]: string } = {
+    admin: '👑',
+    specialist: '🛠️',
+    client: '👤'
+};
+
+const areas = ["IT", "Soporte", "Ventas", "Marketing", "Recursos Humanos", "Finanzas"];
+
+function ProfileDetailRow({ label, value, onEdit }: { label: string; value: string | undefined; onEdit?: () => void; }) {
+    const { t } = useTranslation();
+    return (
+        <div className="flex items-center justify-between py-3">
+            <div>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                <p className="text-md font-medium">{value || `<${t('unassigned')}>`}</p>
+            </div>
+            {onEdit && (
+                 <Button variant="ghost" size="icon" onClick={onEdit}>
+                    <Pen className="h-4 w-4" />
+                </Button>
+            )}
+        </div>
+    );
+}
+
 export default function ProfilePage() {
   const { user, updateUser } = useAuth();
   const { t } = useTranslation();
   const { toast } = useToast();
+  const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
 
   const profileForm = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
@@ -72,7 +114,8 @@ export default function ProfilePage() {
         updateUser(updatedUser);
         toast({
           title: t('profile_updated_successfully'),
-        })
+        });
+        setProfileDialogOpen(false);
     }
   }
 
@@ -81,8 +124,6 @@ export default function ProfilePage() {
         passwordForm.setError("currentPassword", { message: t('incorrect_current_password') });
         return;
     }
-    // In a real app, you'd call an API to update the password.
-    // Here we just show a success message.
     passwordForm.reset();
     toast({
         title: t('password_updated_successfully'),
@@ -96,75 +137,114 @@ export default function ProfilePage() {
   return (
     <div className="space-y-8">
       <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('edit_profile')}</CardTitle>
-            <CardDescription>{t('edit_profile_desc')}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Form {...profileForm}>
-              <form onSubmit={profileForm.handleSubmit(onProfileSubmit)} className="space-y-6">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <FormField
-                    control={profileForm.control}
-                    name="firstName"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>{t('first_name')}</FormLabel>
-                        <FormControl>
-                            <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                    <FormField
-                    control={profileForm.control}
-                    name="lastName"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>{t('last_name')}</FormLabel>
-                        <FormControl>
-                            <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                    <FormField
-                    control={profileForm.control}
-                    name="area"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>{t('area')}</FormLabel>
-                        <FormControl>
-                            <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                    <FormField
-                    control={profileForm.control}
-                    name="position"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>{t('position')}</FormLabel>
-                        <FormControl>
-                            <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                </div>
-                <Button type="submit">{t('save')}</Button>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
+        <Dialog open={isProfileDialogOpen} onOpenChange={setProfileDialogOpen}>
+            <Card>
+                <CardHeader>
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <CardTitle>{t('edit_profile')}</CardTitle>
+                            <CardDescription>{t('edit_profile_desc')}</CardDescription>
+                        </div>
+                         <DialogTrigger asChild>
+                            <Button variant="outline" size="icon">
+                                <Pen className="h-4 w-4" />
+                            </Button>
+                        </DialogTrigger>
+                    </div>
+                </CardHeader>
+                <CardContent className="divide-y">
+                   <ProfileDetailRow label={t('first_name')} value={user.firstName} />
+                   <ProfileDetailRow label={t('last_name')} value={user.lastName} />
+                   <ProfileDetailRow label={t('area')} value={user.area} />
+                   <ProfileDetailRow label={t('position')} value={user.position} />
+                   <div className="flex items-center justify-between py-3">
+                        <div>
+                            <p className="text-sm text-muted-foreground">{t('role')}</p>
+                            <p className="text-md font-medium flex items-center gap-2">
+                                {roleEmojis[user.role]}
+                                <Badge variant="secondary">{t(user.role)}</Badge>
+                            </p>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
 
-        <Card>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{t('edit_profile')}</DialogTitle>
+                </DialogHeader>
+                <Form {...profileForm}>
+                <form onSubmit={profileForm.handleSubmit(onProfileSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <FormField
+                        control={profileForm.control}
+                        name="firstName"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('first_name')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                        control={profileForm.control}
+                        name="lastName"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('last_name')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                            control={profileForm.control}
+                            name="area"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>{t('area')}</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder={t('select_area')} />
+                                        </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {areas.map(area => (
+                                                <SelectItem key={area} value={area}>{area}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                        control={profileForm.control}
+                        name="position"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('position')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </div>
+                    <Button type="submit">{t('save')}</Button>
+                </form>
+                </Form>
+            </DialogContent>
+        </Dialog>
+
+        <Card className="border-destructive">
           <CardHeader>
             <CardTitle>{t('change_password')}</CardTitle>
             <CardDescription>{t('change_password_desc')}</CardDescription>

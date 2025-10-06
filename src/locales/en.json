@@ -1,3 +1,4 @@
+
 {
     "app_description": "Effortless Service Management is Here",
     "email": "Email",
@@ -59,9 +60,9 @@
     "new_ticket": "New Ticket",
     "user_management": "User Management",
     "all_users": "All Users",
-    "admin": "admin",
-    "specialist": "specialist",
-    "client": "client",
+    "admin": "Admin",
+    "specialist": "Specialist",
+    "client": "Client",
     "profile": "Profile",
     "billing": "Billing",
     "language": "Language",
@@ -74,8 +75,8 @@
     "logout": "Log out",
     "knowledge_base": "Knowledge Base",
     "users": "Users",
-    "edit_profile": "Edit Profile",
-    "edit_profile_desc": "Update your personal information.",
+    "edit_profile": "Profile",
+    "edit_profile_desc": "Update your personal information below.",
     "first_name": "First Name",
     "last_name": "Last Name",
     "area": "Area",
@@ -89,5 +90,7 @@
     "passwords_do_not_match": "Passwords do not match",
     "password_updated_successfully": "Password updated successfully",
     "profile_updated_successfully": "Profile updated successfully",
-    "incorrect_current_password": "Incorrect current password"
+    "incorrect_current_password": "Incorrect current password",
+    "role": "Role",
+    "select_area": "Select an area"
 }

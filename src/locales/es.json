@@ -1,3 +1,4 @@
+
 {
     "app_description": "La gestión de servicios sin esfuerzo está aquí",
     "email": "Correo electrónico",
@@ -59,9 +60,9 @@
     "new_ticket": "Nuevo Ticket",
     "user_management": "Gestión de usuarios",
     "all_users": "Todos los usuarios",
-    "admin": "administrador",
-    "specialist": "especialista",
-    "client": "cliente",
+    "admin": "Administrador",
+    "specialist": "Especialista",
+    "client": "Cliente",
     "profile": "Perfil",
     "billing": "Facturación",
     "language": "Idioma",
@@ -74,8 +75,8 @@
     "logout": "Cerrar sesión",
     "knowledge_base": "Base de Conocimiento",
     "users": "Usuarios",
-    "edit_profile": "Editar Perfil",
-    "edit_profile_desc": "Actualiza tu información personal.",
+    "edit_profile": "Perfil",
+    "edit_profile_desc": "Actualiza tu información personal a continuación.",
     "first_name": "Nombre",
     "last_name": "Apellido",
     "area": "Área",
@@ -89,5 +90,7 @@
     "passwords_do_not_match": "Las contraseñas no coinciden",
     "password_updated_successfully": "Contraseña actualizada correctamente",
     "profile_updated_successfully": "Perfil actualizado correctamente",
-    "incorrect_current_password": "La contraseña actual es incorrecta"
+    "incorrect_current_password": "La contraseña actual es incorrecta",
+    "role": "Rol",
+    "select_area": "Selecciona un área"
 }
