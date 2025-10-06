@@ -82,7 +82,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                   return (
                     <TableHead 
                       key={header.id}
-                      style={{ width: header.getSize(), minWidth: header.column.getMinSize() }}
+                      style={{ width: header.getSize(), minWidth: header.column.columnDef.minSize }}
                       className="relative"
                     >
                       {header.isPlaceholder
