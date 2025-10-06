@@ -19,8 +19,8 @@ import { Alert, AlertDescription } from "./ui/alert";
 import { useTranslation } from "@/hooks/use-translation";
 
 const formSchema = z.object({
-  email: z.string().email(),
-  password: z.string(),
+  email: z.string().email({ message: "invalid_email_format" }),
+  password: z.string().min(1, { message: "field_is_required" }),
 });
 
 export function LoginForm() {
@@ -38,7 +38,7 @@ export function LoginForm() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     const loginResult = login(values.email, values.password);
     if (loginResult !== 'success') {
-        const messageKey = loginResult === 'user-not-found' ? 'user_not_found' : 'login_error_hint';
+        const messageKey = loginResult === 'user-not-found' ? 'user_not_found' : 'invalid_password';
         form.setError("root", { message: t(messageKey) });
     }
   }
@@ -60,7 +60,7 @@ export function LoginForm() {
               <FormControl>
                 <Input placeholder="admin@surfahdesk.com" {...field} />
               </FormControl>
-              <FormMessage />
+              <FormMessage>{form.formState.errors.email && t(form.formState.errors.email.message)}</FormMessage>
             </FormItem>
           )}
         />
@@ -73,7 +73,7 @@ export function LoginForm() {
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
-              <FormMessage />
+              <FormMessage>{form.formState.errors.password && t(form.formState.errors.password.message)}</FormMessage>
             </FormItem>
           )}
         />

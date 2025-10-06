@@ -122,5 +122,7 @@
     "status_tooltip_open": "The ticket has been assigned and is waiting for the specialist.",
     "status_tooltip_in-progress": "The specialist is actively working on the ticket.",
     "status_tooltip_resolved": "The specialist has provided a solution.",
-    "status_tooltip_closed": "The ticket has been closed after resolution."
+    "status_tooltip_closed": "The ticket has been closed after resolution.",
+    "invalid_email_format": "Invalid email format.",
+    "invalid_password": "Invalid password."
 }

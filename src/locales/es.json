@@ -122,5 +122,7 @@
     "status_tooltip_open": "El ticket ha sido asignado y está en espera por el especialista.",
     "status_tooltip_in-progress": "El especialista está trabajando activamente en el ticket.",
     "status_tooltip_resolved": "El especialista ha proporcionado una solución.",
-    "status_tooltip_closed": "El ticket ha sido cerrado después de la resolución."
+    "status_tooltip_closed": "El ticket ha sido cerrado después de la resolución.",
+    "invalid_email_format": "Formato de correo electrónico no válido.",
+    "invalid_password": "Contraseña no válida."
 }

@@ -11,6 +11,7 @@ export const users: User[] = [
     avatarUrl: "https://picsum.photos/seed/admin/40/40",
     role: "admin",
     mustChangePassword: false,
+    password: "contra",
   },
   {
     id: "USR-002",
@@ -22,6 +23,7 @@ export const users: User[] = [
     avatarUrl: "https://picsum.photos/seed/alice/40/40",
     role: "specialist",
     mustChangePassword: false,
+    password: "contra",
   },
   {
     id: "USR-003",
@@ -33,6 +35,7 @@ export const users: User[] = [
     avatarUrl: "https://picsum.photos/seed/bob/40/40",
     role: "specialist",
     mustChangePassword: false,
+    password: "contra",
   },
   {
     id: "USR-004",
@@ -44,6 +47,7 @@ export const users: User[] = [
     avatarUrl: "https://picsum.photos/seed/charlie/40/40",
     role: "client",
     mustChangePassword: false,
+    password: "contra",
   },
   {
     id: "USR-005",
@@ -55,6 +59,7 @@ export const users: User[] = [
     avatarUrl: "https://picsum.photos/seed/diana/40/40",
     role: "client",
     mustChangePassword: false,
+    password: "contra",
   },
   {
     id: 'USR-006',
@@ -66,6 +71,7 @@ export const users: User[] = [
     area: "",
     position: "",
     mustChangePassword: true,
+    password: "contra",
   }
 ];
 
