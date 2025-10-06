@@ -36,9 +36,10 @@ export function LoginForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const loginSuccessful = login(values.email, values.password);
-    if (!loginSuccessful) {
-        form.setError("root", { message: t('login_error_hint') });
+    const loginResult = login(values.email, values.password);
+    if (loginResult !== 'success') {
+        const messageKey = loginResult === 'user-not-found' ? 'user_not_found' : 'login_error_hint';
+        form.setError("root", { message: t(messageKey) });
     }
   }
 

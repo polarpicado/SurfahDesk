@@ -12,11 +12,13 @@ import {
   ReactNode,
 } from "react";
 
+type LoginResult = 'success' | 'user-not-found' | 'invalid-password';
+
 interface AuthContextType {
   user: User | null;
   users: User[];
   addUser: (user: User) => void;
-  login: (email: string, password?: string) => boolean;
+  login: (email: string, password?: string) => LoginResult;
   logout: () => void;
   updateUser: (user: User) => void;
   loading: boolean;
@@ -61,21 +63,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }
 
-  const login = (email: string, password?: string) => {
+  const login = (email: string, password?: string): LoginResult => {
     const foundUser = users.find((u) => u.email === email);
     
     if (!foundUser) {
-        return false;
+        return 'user-not-found';
     }
 
-    if (password && password !== 'contra') {
-        return false;
+    if (password !== 'contra') {
+        return 'invalid-password';
     }
     
     localStorage.setItem("user", JSON.stringify(foundUser));
     setUser(foundUser);
     router.push("/dashboard");
-    return true;
+    return 'success';
   };
 
   const logout = () => {
