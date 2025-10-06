@@ -21,17 +21,33 @@ const TicketContext = createContext<TicketContextType | undefined>(undefined);
 export function TicketProvider({ children }: { children: ReactNode }) {
   const [tickets, setTickets] = useState<Ticket[]>(() => {
     if (typeof window === 'undefined') {
-        // Can't use locale on server, so default to english
         return initialTickets('en');
     }
     const storedTickets = localStorage.getItem("tickets");
-    return storedTickets ? JSON.parse(storedTickets) : initialTickets(document.documentElement.lang);
+    if (storedTickets) {
+      const parsedTickets = JSON.parse(storedTickets);
+      // Check if any ticket has the old "TKT-" format
+      const hasOldFormat = parsedTickets.some((t: Ticket) => t.id.startsWith('TKT-'));
+      if (hasOldFormat) {
+        // If old format is found, discard local storage and use initial data
+        return initialTickets(document.documentElement.lang);
+      }
+      return parsedTickets;
+    }
+    return initialTickets(document.documentElement.lang);
   });
 
   useEffect(() => {
-    // This effect ensures that if the locale changes, we use the correct initial data if localStorage is empty.
     const storedTickets = localStorage.getItem("tickets");
-    if (!storedTickets) {
+    if (storedTickets) {
+      const parsedTickets = JSON.parse(storedTickets);
+      const hasOldFormat = parsedTickets.some((t: Ticket) => t.id.startsWith('TKT-'));
+      if (hasOldFormat) {
+        const freshTickets = initialTickets(document.documentElement.lang);
+        setTickets(freshTickets);
+        localStorage.setItem("tickets", JSON.stringify(freshTickets));
+      }
+    } else {
         setTickets(initialTickets(document.documentElement.lang));
     }
   }, []);
