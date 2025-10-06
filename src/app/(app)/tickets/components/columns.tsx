@@ -31,7 +31,16 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
   {
     accessorKey: "type",
     header: t('ticket_type'),
-    cell: ({ row }) => <div>{t(row.getValue("type"))}</div>
+    cell: ({ row }) => {
+      const type = row.getValue("type") as string;
+      const isIncident = type === 'Incidente';
+      return (
+        <div className="flex items-center gap-2">
+            <div className={cn("h-2.5 w-2.5 rounded-full", isIncident ? "bg-orange-500" : "bg-green-500")}></div>
+            <span>{t(isIncident ? "incident" : "requirement")}</span>
+        </div>
+      )
+    }
   },
   {
     accessorKey: "title",

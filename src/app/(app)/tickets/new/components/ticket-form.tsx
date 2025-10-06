@@ -93,8 +93,14 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
   function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) return;
 
+    const ticketCounter = tickets.length + 1;
+    const ticketId = 
+        values.type === 'Requerimiento' 
+        ? `RQ-${String(ticketCounter).padStart(6, '0')}`
+        : `INC-${String(ticketCounter).padStart(6, '0')}`;
+
     const newTicket: Ticket = {
-        id: `TKT-${String(tickets.length + 1).padStart(3, '0')}`,
+        id: ticketId,
         title: values.title,
         description: values.description,
         status: "new",
