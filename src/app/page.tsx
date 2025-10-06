@@ -20,7 +20,7 @@ function HomePageContent() {
             </div>
           </div>
           <h1 className="mb-2 text-4xl font-bold font-headline text-primary">
-            SurfaDesk
+            SurfahDesk
           </h1>
           <p className="mb-4 text-lg text-muted-foreground">
             {t('app_description')}

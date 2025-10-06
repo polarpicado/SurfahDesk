@@ -248,7 +248,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormItem>
                     <FormLabel>{t('company')}</FormLabel>
-                    <Input value="SurfaDesk" readOnly disabled />
+                    <Input value="SurfahDesk" readOnly disabled />
                 </FormItem>
                 <FormItem>
                     <FormLabel>{t('status')}</FormLabel>

@@ -58,7 +58,7 @@ export function LoginForm() {
             <FormItem>
               <FormLabel>{t('email')}</FormLabel>
               <FormControl>
-                <Input placeholder="admin@surfadesk.com" {...field} />
+                <Input placeholder="admin@surfahdesk.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

@@ -63,7 +63,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             <div className="p-2 bg-primary rounded-lg text-primary-foreground">
               <Waves className="w-6 h-6" />
             </div>
-            <span className="text-lg font-bold font-headline">SurfaDesk</span>
+            <span className="text-lg font-bold font-headline">SurfahDesk</span>
           </div>
         </SidebarHeader>
         <SidebarContent>
