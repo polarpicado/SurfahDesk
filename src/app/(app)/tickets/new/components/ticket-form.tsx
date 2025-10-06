@@ -35,6 +35,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useToast } from "@/hooks/use-toast";
 import { ticketCategories } from "@/lib/data";
 import { Ticket } from "@/lib/types";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const formSchema = z.object({
@@ -52,6 +53,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
   const { t } = useTranslation();
   const { user, users } = useAuth();
   const { toast } = useToast();
+  const router = useRouter();
 
   const specialists = users.filter((u) => u.role === "specialist");
   const allUsers = users;
@@ -92,6 +94,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
       description: "El ticket ha sido creado exitosamente (simulación).",
     });
     console.log(values);
+    router.push('/tickets');
   }
 
   return (
@@ -298,3 +301,5 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
     </Card>
   );
 }
+
+    
