@@ -19,6 +19,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { AppProvider, useAppContext } from "@/context/app-context";
 import { useTranslation } from "@/hooks/use-translation";
+import { TicketProvider } from "@/context/ticket-context";
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -95,7 +96,9 @@ export default function AppLayout({
   return (
     <AuthProvider>
       <AppProvider>
-        <AppLayoutContent>{children}</AppLayoutContent>
+        <TicketProvider>
+            <AppLayoutContent>{children}</AppLayoutContent>
+        </TicketProvider>
       </AppProvider>
     </AuthProvider>
   );

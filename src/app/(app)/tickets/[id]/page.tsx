@@ -1,3 +1,4 @@
+
 "use client";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -8,11 +9,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { tickets as getTickets } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { SuggestedArticles } from "./components/suggested-articles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/use-translation";
+import { useTicket } from "@/context/ticket-context";
 
 export default function TicketDetailPage({
   params,
@@ -20,8 +21,8 @@ export default function TicketDetailPage({
   params: { id: string };
 }) {
   const { t, locale } = useTranslation();
-  const allTickets = getTickets(locale);
-  const ticket = allTickets.find(t => t.id === params.id);
+  const { tickets } = useTicket();
+  const ticket = tickets.find(t => t.id === params.id);
 
   if (!ticket) {
     notFound();

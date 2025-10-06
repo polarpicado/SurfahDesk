@@ -37,6 +37,7 @@ import { ticketCategories } from "@/lib/data";
 import { Ticket } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useTicket } from "@/context/ticket-context";
 
 const formSchema = z.object({
   title: z.string().min(1, "field_is_required"),
@@ -54,6 +55,7 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
   const { user, users } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
+  const { addTicket, tickets } = useTicket();
 
   const specialists = users.filter((u) => u.role === "specialist");
   const allUsers = users;
@@ -89,11 +91,30 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
 
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!user) return;
+
+    const newTicket: Ticket = {
+        id: `TKT-${String(tickets.length + 1).padStart(3, '0')}`,
+        title: values.title,
+        description: values.description,
+        status: "new",
+        priority: values.priority,
+        type: values.type,
+        category: values.category,
+        subcategory: values.subcategory,
+        requester: user,
+        assignee: specialists.find(s => s.id === values.assigneeId),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+    };
+
+    addTicket(newTicket);
+
     toast({
-      title: "Ticket Creado (Simulación)",
-      description: "El ticket ha sido creado exitosamente (simulación).",
+      title: "Ticket Creado",
+      description: "El ticket ha sido creado exitosamente.",
     });
-    console.log(values);
+    
     router.push('/tickets');
   }
 
@@ -301,5 +322,3 @@ export function TicketForm({ ticket }: { ticket?: Ticket }) {
     </Card>
   );
 }
-
-    

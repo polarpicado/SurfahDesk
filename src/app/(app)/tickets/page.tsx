@@ -1,17 +1,18 @@
+
 "use client"
 import { Button } from "@/components/ui/button";
-import { tickets as getTickets } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 import { getColumns } from "./components/columns";
 import { DataTable } from "./components/data-table";
 import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
+import { useTicket } from "@/context/ticket-context";
 
 export default function TicketsPage() {
   const { user } = useAuth();
   const { t, locale } = useTranslation();
-  const tickets = getTickets(locale);
+  const { tickets } = useTicket();
   const columns = getColumns(t);
 
   const userTickets =
