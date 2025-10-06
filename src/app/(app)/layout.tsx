@@ -59,9 +59,9 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <div className="flex items-center gap-2 p-2">
-            <div className="p-2 bg-primary rounded-lg text-primary-foreground group-data-[collapsible=icon]:hidden">
-              <Waves className="w-6 h-6" />
+          <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-1">
+            <div className="p-2 bg-primary rounded-lg text-primary-foreground">
+              <Waves className="w-6 h-6 group-data-[collapsible=icon]:w-4 group-data-[collapsible=icon]:h-4" />
             </div>
             <span className="text-lg font-bold font-headline group-data-[collapsible=icon]:hidden">SurfahDesk</span>
           </div>
@@ -103,5 +103,3 @@ export default function AppLayout({
     </AuthProvider>
   );
 }
-
-    
