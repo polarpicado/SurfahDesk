@@ -160,10 +160,10 @@ export default function ProfilePage() {
                    <div className="flex items-center justify-between py-3">
                         <div>
                             <p className="text-sm text-muted-foreground">{t('role')}</p>
-                            <p className="text-md font-medium flex items-center gap-2">
+                            <div className="text-md font-medium flex items-center gap-2">
                                 {roleEmojis[user.role]}
                                 <Badge variant="secondary">{t(user.role)}</Badge>
-                            </p>
+                            </div>
                         </div>
                     </div>
                 </CardContent>
