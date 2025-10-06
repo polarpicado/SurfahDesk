@@ -92,5 +92,9 @@
     "profile_updated_successfully": "Profile updated successfully",
     "incorrect_current_password": "Incorrect current password",
     "role": "Role",
-    "select_area": "Select an area"
+    "select_area": "Select an area",
+    "new_user": "New User",
+    "create_new_user": "Create New User",
+    "create_user": "Create User",
+    "select_role": "Select a role"
 }

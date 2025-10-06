@@ -3,15 +3,179 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
-import { users } from "@/lib/data";
+import { users as initialUsers } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useAuth } from "@/context/auth-context";
+import { PlusCircle } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { User, UserRole } from "@/lib/types";
+import { useToast } from "@/hooks/use-toast";
+
+const newUserFormSchema = z.object({
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  email: z.string().email(),
+  role: z.enum(["specialist", "client"]),
+});
 
 export default function UsersPage() {
   const { t } = useTranslation();
+  const { user: currentUser } = useAuth();
+  const [users, setUsers] = useState(initialUsers);
+  const [isDialogOpen, setDialogOpen] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof newUserFormSchema>>({
+    resolver: zodResolver(newUserFormSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      role: "client",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof newUserFormSchema>) {
+    const newUser: User = {
+      id: `USR-${String(users.length + 1).padStart(3, '0')}`,
+      email: values.email,
+      firstName: values.firstName,
+      lastName: values.lastName,
+      role: values.role as UserRole,
+      avatarUrl: `https://picsum.photos/seed/${values.firstName}/40/40`,
+      area: "",
+      position: "",
+    };
+
+    // In a real app, this would be an API call.
+    // Here we just update the local state.
+    setUsers([...users, newUser]);
+    initialUsers.push(newUser); // Also update the source for other sessions
+
+    toast({
+      title: "Usuario Creado",
+      description: `El usuario ${newUser.firstName} ${newUser.lastName} ha sido creado.`,
+    });
+
+    form.reset();
+    setDialogOpen(false);
+  }
+
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold tracking-tight font-headline">
-        {t('user_management')}
-      </h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold tracking-tight font-headline">
+          {t('user_management')}
+        </h1>
+        {currentUser?.role === 'admin' && (
+          <Dialog open={isDialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                {t('new_user')}
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{t('create_new_user')}</DialogTitle>
+              </DialogHeader>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="firstName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('first_name')}</FormLabel>
+                          <FormControl>
+                            <Input {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="lastName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('last_name')}</FormLabel>
+                          <FormControl>
+                            <Input {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t('email')}</FormLabel>
+                        <FormControl>
+                          <Input type="email" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="role"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t('role')}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder={t('select_role')} />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="client">{t('client')}</SelectItem>
+                            <SelectItem value="specialist">{t('specialist')}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full">{t('create_user')}</Button>
+                </form>
+              </Form>
+            </DialogContent>
+          </Dialog>
+        )}
+      </div>
       <Card>
         <CardHeader>
           <CardTitle>{t('all_users')}</CardTitle>
@@ -28,6 +192,7 @@ export default function UsersPage() {
                     <AvatarImage src={user.avatarUrl} />
                     <AvatarFallback>
                       {user.firstName.charAt(0)}
+                      {user.lastName.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
                   <div>

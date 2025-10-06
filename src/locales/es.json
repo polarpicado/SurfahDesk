@@ -75,6 +75,7 @@
     "logout": "Cerrar sesión",
     "knowledge_base": "Base de Conocimiento",
     "users": "Usuarios",
+
     "edit_profile": "Perfil",
     "edit_profile_desc": "Actualiza tu información personal a continuación.",
     "first_name": "Nombre",
@@ -92,5 +93,9 @@
     "profile_updated_successfully": "Perfil actualizado correctamente",
     "incorrect_current_password": "La contraseña actual es incorrecta",
     "role": "Rol",
-    "select_area": "Selecciona un área"
+    "select_area": "Selecciona un área",
+    "new_user": "Nuevo Usuario",
+    "create_new_user": "Crear Nuevo Usuario",
+    "create_user": "Crear Usuario",
+    "select_role": "Seleccionar un rol"
 }
