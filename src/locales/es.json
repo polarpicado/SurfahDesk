@@ -123,5 +123,8 @@
     "status_tooltip_resolved": "El especialista ha proporcionado una solución.",
     "status_tooltip_closed": "El ticket ha sido cerrado después de la resolución.",
     "invalid_email_format": "Formato de correo electrónico no válido.",
-    "invalid_password": "Contraseña no válida."
+    "invalid_password": "Contraseña no válida.",
+    "edit_user": "Editar Usuario",
+    "save_changes": "Guardar Cambios",
+    "photo_url": "URL de la foto"
 }
