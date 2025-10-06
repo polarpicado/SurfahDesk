@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
-import { Pen, Trash, Lock } from "lucide-react";
+import { Pen, Trash, Lock, Info } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const commentFormSchema = z.object({
   content: z.string().min(1, "field_is_required"),
@@ -38,6 +39,7 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
   const { user } = useAuth();
   const { toast } = useToast();
   const [editingComment, setEditingComment] = useState<Comment | null>(null);
+  const isTicketClosed = ticket.status === 'closed';
 
   const form = useForm<z.infer<typeof commentFormSchema>>({
     resolver: zodResolver(commentFormSchema),
@@ -48,7 +50,7 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
   });
 
   const onSubmit = (values: z.infer<typeof commentFormSchema>) => {
-    if (!user) return;
+    if (!user || isTicketClosed) return;
 
     const newComment: Comment = {
       id: `CMT-${Date.now()}`,
@@ -70,7 +72,7 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
   };
   
   const handleEditSubmit = (values: z.infer<typeof commentFormSchema>) => {
-    if (!user || !editingComment) return;
+    if (!user || !editingComment || isTicketClosed) return;
 
     const updatedComment: Comment = {
         ...editingComment,
@@ -92,6 +94,7 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
 
 
   const handleDeleteComment = (commentId: string) => {
+    if (isTicketClosed) return;
     const updatedTicket: Ticket = {
         ...ticket,
         comments: ticket.comments?.filter(c => c.id !== commentId)
@@ -101,6 +104,7 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
   }
 
   const startEditing = (comment: Comment) => {
+    if (isTicketClosed) return;
     setEditingComment(comment);
     form.reset({
         content: comment.content,
@@ -149,12 +153,12 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
                   </div>
                   {user?.id === comment.author.id && (
                     <div className="flex items-center space-x-1">
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => startEditing(comment)}>
+                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => startEditing(comment)} disabled={isTicketClosed}>
                         <Pen className="h-4 w-4" />
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive">
+                            <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" disabled={isTicketClosed}>
                                 <Trash className="h-4 w-4" />
                             </Button>
                         </AlertDialogTrigger>
@@ -221,7 +225,15 @@ export function TicketComments({ ticket, onTicketUpdate }: TicketCommentsProps) 
           ))}
         </div>
 
-        {!editingComment && (
+        {isTicketClosed ? (
+             <Alert variant="default" className="border-amber-500 text-amber-500">
+                <Info className="h-4 w-4 text-amber-500" />
+                <AlertTitle>{t('ticket_closed')}</AlertTitle>
+                <AlertDescription>
+                    {t('ticket_closed_no_comments')}
+                </AlertDescription>
+            </Alert>
+        ) : !editingComment && (
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                     <FormField
