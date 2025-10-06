@@ -82,7 +82,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                   return (
                     <TableHead 
                       key={header.id}
-                      style={{ width: `${header.getSize()}px` }}
+                      style={{ width: header.getSize(), minWidth: header.column.getMinSize() }}
                       className="relative"
                     >
                       {header.isPlaceholder
@@ -121,7 +121,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                             e.stopPropagation();
                         }
                       }}
-                      style={{ width: `${cell.column.getSize()}px` }}
+                      style={{ width: cell.column.getSize() }}
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
