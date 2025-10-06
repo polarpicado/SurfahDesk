@@ -9,6 +9,7 @@ export type User = {
   email: string;
   avatarUrl: string;
   role: UserRole;
+  mustChangePassword?: boolean;
 };
 
 export type TicketStatus = "open" | "in-progress" | "resolved" | "closed";

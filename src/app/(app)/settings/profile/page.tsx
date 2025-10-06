@@ -41,6 +41,9 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useToast } from "@/hooks/use-toast";
 import { Pen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Terminal } from "lucide-react";
+
 
 const profileFormSchema = z.object({
   firstName: z.string().optional(),
@@ -72,7 +75,7 @@ function ProfileDetailRow({ label, value, onEdit }: { label: string; value: stri
         <div className="flex items-center justify-between py-3">
             <div>
                 <p className="text-sm text-muted-foreground">{label}</p>
-                <p className="text-md font-medium">{value || `<${t('unassigned')}>`}</p>
+                <div className="text-md font-medium">{value || `<${t('unassigned')}>`}</div>
             </div>
             {onEdit && (
                  <Button variant="ghost" size="icon" onClick={onEdit}>
@@ -124,6 +127,11 @@ export default function ProfilePage() {
         passwordForm.setError("currentPassword", { message: t('incorrect_current_password') });
         return;
     }
+    // In a real app, we'd also update the password hash on the backend.
+    // For this simulation, we just update the local user state.
+    if (user) {
+        updateUser({ ...user, mustChangePassword: false });
+    }
     passwordForm.reset();
     toast({
         title: t('password_updated_successfully'),
@@ -136,6 +144,15 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-8">
+      {user.mustChangePassword && (
+        <Alert>
+          <Terminal className="h-4 w-4" />
+          <AlertTitle>¡Bienvenido! Por favor, cambie su contraseña</AlertTitle>
+          <AlertDescription>
+            Por su seguridad, es necesario que establezca una nueva contraseña antes de continuar.
+          </AlertDescription>
+        </Alert>
+      )}
       <div className="space-y-6">
         <Dialog open={isProfileDialogOpen} onOpenChange={setProfileDialogOpen}>
             <Card>
@@ -146,7 +163,7 @@ export default function ProfilePage() {
                             <CardDescription>{t('edit_profile_desc')}</CardDescription>
                         </div>
                          <DialogTrigger asChild>
-                            <Button variant="outline" size="icon">
+                            <Button variant="outline" size="icon" disabled={user.mustChangePassword}>
                                 <Pen className="h-4 w-4" />
                             </Button>
                         </DialogTrigger>

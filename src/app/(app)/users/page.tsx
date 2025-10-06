@@ -71,6 +71,7 @@ export default function UsersPage() {
       avatarUrl: `https://picsum.photos/seed/${values.email}/40/40`,
       area: "",
       position: "",
+      mustChangePassword: true,
     };
 
     // In a real app, this would be an API call.

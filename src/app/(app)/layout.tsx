@@ -28,6 +28,8 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!loading && !user) {
       router.push("/");
+    } else if (user?.mustChangePassword) {
+      router.push("/settings/profile");
     }
   }, [user, loading, router]);
 
@@ -37,6 +39,19 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
         {t('loading')}...
       </div>
     );
+  }
+  
+  if (user.mustChangePassword) {
+    // While mustChangePassword is true, only render the profile page.
+    // This is a simplified guard. A more robust solution would involve route inspection.
+    return (
+      <div className="flex flex-col h-screen">
+        <header className="flex items-center justify-end h-14 px-4 border-b">
+            <UserNav />
+        </header>
+        <main className="flex-1 p-4 overflow-auto md:p-8">{children}</main>
+      </div>
+    )
   }
 
   return (
