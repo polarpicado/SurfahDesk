@@ -1,10 +1,18 @@
+"use client"
 import { Button } from "@/components/ui/button";
 import { tickets } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 import { columns } from "./components/columns";
 import { DataTable } from "./components/data-table";
+import { useAuth } from "@/context/auth-context";
 
 export default function TicketsPage() {
+  const { user } = useAuth();
+  const userTickets =
+    user?.role === "client"
+      ? tickets.filter((ticket) => ticket.requester.id === user.id)
+      : tickets;
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -16,7 +24,7 @@ export default function TicketsPage() {
           New Ticket
         </Button>
       </div>
-      <DataTable columns={columns} data={tickets} />
+      <DataTable columns={columns} data={userTickets} />
     </div>
   );
 }

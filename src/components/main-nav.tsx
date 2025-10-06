@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Book,
-  Home,
-  Settings,
-  Ticket,
-  Users,
-} from "lucide-react";
+import { Book, Home, Settings, Ticket, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -16,9 +10,7 @@ import {
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-
-// This can be fetched from a session
-const userRole = "admin";
+import { useAuth } from "@/context/auth-context";
 
 const menuItems = [
   {
@@ -31,7 +23,7 @@ const menuItems = [
     href: "/tickets",
     icon: Ticket,
     label: "Tickets",
-    roles: ["admin", "specialist"],
+    roles: ["admin", "specialist", "client"],
   },
   {
     href: "/knowledge-base",
@@ -55,6 +47,8 @@ const menuItems = [
 
 export function MainNav({ className }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const userRole = user?.role ?? "client";
 
   return (
     <nav className={cn("flex-1", className)}>

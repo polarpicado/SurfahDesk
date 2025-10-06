@@ -7,6 +7,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTableRowActions } from "./data-table-row-actions";
+import { useAuth } from "@/context/auth-context";
 
 export const columns: ColumnDef<Ticket>[] = [
   {
@@ -94,6 +95,10 @@ export const columns: ColumnDef<Ticket>[] = [
   },
   {
     id: "actions",
-    cell: ({ row }) => <DataTableRowActions row={row} />,
+    cell: function Actions({ row }) {
+      const { user } = useAuth();
+      if (user?.role === 'client') return null;
+      return <DataTableRowActions row={row} />;
+    },
   },
 ];

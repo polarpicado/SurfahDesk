@@ -11,7 +11,7 @@ export const users: User[] = [
   {
     id: "USR-002",
     name: "Alice Johnson",
-    email: "alice@surfadesk.com",
+    email: "specialist@surfadesk.com",
     avatarUrl: "https://picsum.photos/seed/alice/40/40",
     role: "specialist",
   },
@@ -25,7 +25,7 @@ export const users: User[] = [
   {
     id: "USR-004",
     name: "Charlie Brown",
-    email: "charlie@example.com",
+    email: "client@surfadesk.com",
     avatarUrl: "https://picsum.photos/seed/charlie/40/40",
     role: "client",
   },
@@ -127,4 +127,3 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
       category: "Account Management",
     },
   ];
-  
