@@ -120,13 +120,4 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
       return <div>{assignee ? `${assignee.firstName} ${assignee.lastName}`.trim() || assignee.email : t('unassigned')}</div>;
     },
   },
-  {
-    id: "actions",
-    cell: function Actions({ row }) {
-      const { user } = useAuth();
-      const { t } = useTranslation();
-      if (user?.role === 'client') return null;
-      return <DataTableRowActions row={row} t={t} />;
-    },
-  },
 ];
