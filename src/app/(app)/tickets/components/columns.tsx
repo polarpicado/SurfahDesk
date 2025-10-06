@@ -46,7 +46,7 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
     accessorKey: "title",
     header: t('title'),
     cell: ({ row }) => (
-      <div className="max-w-[300px] truncate">{row.getValue("title")}</div>
+      <div className="truncate">{row.getValue("title")}</div>
     ),
   },
   {
