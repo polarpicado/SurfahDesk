@@ -63,7 +63,7 @@ export default function UsersPage() {
 
   function onSubmit(values: z.infer<typeof newUserFormSchema>) {
     const newUser: User = {
-      id: `USR-${String(users.length + 1).padStart(3, '0')}`,
+      id: `USR-${String(initialUsers.length + 1).padStart(3, '0')}`,
       email: values.email,
       firstName: values.firstName || "",
       lastName: values.lastName || "",
@@ -76,8 +76,9 @@ export default function UsersPage() {
 
     // In a real app, this would be an API call.
     // Here we just update the local state.
-    setUsers([...users, newUser]);
     initialUsers.push(newUser); // Also update the source for other sessions
+    setUsers([...initialUsers]);
+
 
     toast({
       title: "Usuario Creado",
