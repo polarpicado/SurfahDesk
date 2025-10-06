@@ -5,6 +5,7 @@
     "password": "Contraseña",
     "login": "Iniciar sesión",
     "login_error_hint": "Contraseña no válida. Pista: es 'contra'.",
+    "user_not_found": "Usuario no encontrado.",
     "loading": "Cargando",
     "search": "Buscar",
     "dashboard": "Panel",

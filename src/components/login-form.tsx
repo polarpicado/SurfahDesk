@@ -36,10 +36,15 @@ export function LoginForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    if (values.password === 'contra') {
-        login(values.email);
-    } else {
+    if (values.password !== 'contra') {
         form.setError("root", { message: t('login_error_hint') });
+        return;
+    }
+    
+    const loginSuccess = login(values.email);
+
+    if (!loginSuccess) {
+        form.setError("root", { message: t('user_not_found') });
     }
   }
 

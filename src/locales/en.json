@@ -5,6 +5,7 @@
     "password": "Password",
     "login": "Login",
     "login_error_hint": "Invalid password. Hint: it's 'contra'.",
+    "user_not_found": "User not found.",
     "loading": "Loading",
     "search": "Search",
     "dashboard": "Dashboard",
