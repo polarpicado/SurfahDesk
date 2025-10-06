@@ -63,7 +63,7 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
     cell: ({ row }) => {
       const status = row.getValue("status") as string;
       return (
-        <TooltipProvider>
+        <TooltipProvider delayDuration={0}>
             <Tooltip>
                 <TooltipTrigger asChild>
                     <Badge
