@@ -16,7 +16,7 @@ interface AuthContextType {
   user: User | null;
   users: User[];
   addUser: (user: User) => void;
-  login: (email: string) => boolean;
+  login: (email: string) => void;
   logout: () => void;
   updateUser: (user: User) => void;
   loading: boolean;
@@ -47,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (storedUsers) {
         setUsers(JSON.parse(storedUsers));
     } else {
+        localStorage.setItem("users", JSON.stringify(initialUsers));
         setUsers(initialUsers);
     }
     setLoading(false);
@@ -66,9 +67,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem("user", JSON.stringify(foundUser));
       setUser(foundUser);
       router.push("/dashboard");
-      return true;
-    } else {
-      return false;
     }
   };
 

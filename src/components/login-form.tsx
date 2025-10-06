@@ -24,7 +24,7 @@ const formSchema = z.object({
 });
 
 export function LoginForm() {
-  const { login } = useAuth();
+  const { login, users } = useAuth();
   const { t } = useTranslation();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -36,16 +36,19 @@ export function LoginForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    const userExists = users.some(u => u.email === values.email);
+
+    if (!userExists) {
+        form.setError("root", { message: t('user_not_found') });
+        return;
+    }
+
     if (values.password !== 'contra') {
         form.setError("root", { message: t('login_error_hint') });
         return;
     }
     
-    const loginSuccess = login(values.email);
-
-    if (!loginSuccess) {
-        form.setError("root", { message: t('user_not_found') });
-    }
+    login(values.email);
   }
 
   return (
