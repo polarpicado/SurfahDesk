@@ -12,8 +12,10 @@ export type User = {
   mustChangePassword?: boolean;
 };
 
-export type TicketStatus = "open" | "in-progress" | "resolved" | "closed";
+export type TicketStatus = "open" | "in-progress" | "resolved" | "closed" | "new";
 export type TicketPriority = "low" | "medium" | "high" | "urgent";
+export type TicketType = "Requerimiento" | "Incidente";
+
 
 export type Ticket = {
   id: string;
@@ -25,6 +27,8 @@ export type Ticket = {
   assignee?: User;
   createdAt: string;
   updatedAt: string;
+  type: TicketType;
+  category: string;
 };
 
 export type KnowledgeBaseArticle = {

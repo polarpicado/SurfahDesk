@@ -6,6 +6,7 @@ import { getColumns } from "./components/columns";
 import { DataTable } from "./components/data-table";
 import { useAuth } from "@/context/auth-context";
 import { useTranslation } from "@/hooks/use-translation";
+import Link from "next/link";
 
 export default function TicketsPage() {
   const { user } = useAuth();
@@ -24,9 +25,11 @@ export default function TicketsPage() {
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           {t('tickets')}
         </h1>
-        <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
-          <PlusCircle className="mr-2 h-4 w-4" />
-          {t('new_ticket')}
+        <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+          <Link href="/tickets/new">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            {t('new_ticket')}
+          </Link>
         </Button>
       </div>
       <DataTable columns={columns} data={userTickets} />

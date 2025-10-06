@@ -69,6 +69,8 @@ const tickets_en: Ticket[] = [
     assignee: users[1],
     createdAt: "2024-07-20T10:00:00Z",
     updatedAt: "2024-07-20T10:00:00Z",
+    type: "Incidente",
+    category: "Acceso y Autenticación"
   },
   {
     id: "TKT-002",
@@ -80,6 +82,8 @@ const tickets_en: Ticket[] = [
     assignee: users[2],
     createdAt: "2024-07-19T14:30:00Z",
     updatedAt: "2024-07-20T11:00:00Z",
+    type: "Requerimiento",
+    category: "Consulta General"
   },
   {
     id: "TKT-003",
@@ -90,6 +94,8 @@ const tickets_en: Ticket[] = [
     requester: users[3],
     createdAt: "2024-07-19T09:00:00Z",
     updatedAt: "2024-07-19T09:00:00Z",
+    type: "Requerimiento",
+    category: "Requerimiento de Proyectos"
   },
   {
     id: "TKT-004",
@@ -101,6 +107,8 @@ const tickets_en: Ticket[] = [
     assignee: users[1],
     createdAt: "2024-07-18T11:00:00Z",
     updatedAt: "2024-07-18T16:45:00Z",
+    type: "Incidente",
+    category: "Problemas de Impresión"
   },
   {
     id: "TKT-005",
@@ -112,6 +120,8 @@ const tickets_en: Ticket[] = [
     assignee: users[2],
     createdAt: "2024-07-17T15:00:00Z",
     updatedAt: "2024-07-17T18:00:00Z",
+    type: "Incidente",
+    category: "Problema de Correo Electrónico"
   },
 ];
 
@@ -127,6 +137,8 @@ const tickets_es: Ticket[] = [
       assignee: users[1],
       createdAt: "2024-07-20T10:00:00Z",
       updatedAt: "2024-07-20T10:00:00Z",
+      type: "Incidente",
+      category: "Acceso y Autenticación"
     },
     {
       id: "TKT-002",
@@ -138,6 +150,8 @@ const tickets_es: Ticket[] = [
       assignee: users[2],
       createdAt: "2024-07-19T14:30:00Z",
       updatedAt: "2024-07-20T11:00:00Z",
+      type: "Requerimiento",
+      category: "Consulta General"
     },
     {
       id: "TKT-003",
@@ -148,6 +162,8 @@ const tickets_es: Ticket[] = [
       requester: users[3],
       createdAt: "2024-07-19T09:00:00Z",
       updatedAt: "2024-07-19T09:00:00Z",
+      type: "Requerimiento",
+      category: "Requerimiento de Proyectos"
     },
     {
       id: "TKT-004",
@@ -159,6 +175,8 @@ const tickets_es: Ticket[] = [
       assignee: users[1],
       createdAt: "2024-07-18T11:00:00Z",
       updatedAt: "2024-07-18T16:45:00Z",
+      type: "Incidente",
+      category: "Problemas de Impresión"
     },
     {
       id: "TKT-005",
@@ -170,6 +188,8 @@ const tickets_es: Ticket[] = [
       assignee: users[2],
       createdAt: "2024-07-17T15:00:00Z",
       updatedAt: "2024-07-17T18:00:00Z",
+      type: "Incidente",
+      category: "Problema de Correo Electrónico"
     },
   ];
 
@@ -243,3 +263,41 @@ const knowledgeBaseArticles_es: KnowledgeBaseArticle[] = [
 ];
 
 export const knowledgeBaseArticles = (locale: string) => locale === 'es' ? knowledgeBaseArticles_es : knowledgeBaseArticles_en;
+
+
+export const ticketCategories = {
+    "Requerimiento": [
+      "Gestión de Cuentas/Accesos",
+      "Solicitud de Hardware",
+      "Solicitud de Software",
+      "Telefonía y Comunicaciones",
+      "Servicios de Red",
+      "Soporte de Impresión",
+      "Solicitud de Capacitación",
+      "Gestión de Información",
+      "Correo Electrónico",
+      "Servicios de Oficina",
+      "Bajas y Desvinculaciones",
+      "Administración de Servidores/Cloud",
+      "Consulta General",
+      "Requerimiento de Proyectos",
+      "Seguridad de la Información",
+    ],
+    "Incidente": [
+      "Fallo de Conexión de Red",
+      "Fallo de Aplicación Crítica",
+      "Problema de Correo Electrónico",
+      "Problemas de Hardware",
+      "Problemas de Impresión",
+      "Fallo de Periféricos",
+      "Incidentes de Seguridad",
+      "Problemas de Sistema Operativo",
+      "Problemas de Teléfono Fijo/IP",
+      "Fallo de Aplicación de Productividad",
+      "Incidente de Servidor/Cloud",
+      "Acceso y Autenticación",
+      "Fallo en Herramientas Colaborativas",
+      "Problemas en Puntos de Venta (POS)",
+      "Incidentes Recurrentes",
+    ],
+  };

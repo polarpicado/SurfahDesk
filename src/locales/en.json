@@ -44,6 +44,7 @@
     "in-progress": "in-progress",
     "resolved": "resolved",
     "closed": "closed",
+    "new": "New",
     "low": "low",
     "medium": "medium",
     "high": "high",
@@ -98,7 +99,20 @@
     "create_user": "Create User",
     "select_role": "Select a role",
     "field_is_required": "This field is required",
-    "password_min_length": "Password must be at least 6 characters"
+    "password_min_length": "Password must be at least 6 characters",
+    "new_ticket_desc": "Fill out the form to create a new ticket.",
+    "ticket_type": "Ticket Type",
+    "select_ticket_type": "Select a ticket type",
+    "requirement": "Requirement",
+    "incident": "Incident",
+    "category": "Category",
+    "select_category": "Select a category",
+    "requester_auto_filled": "This field is automatically filled.",
+    "select_client": "Select a client",
+    "company": "Company",
+    "select_assignee": "Select an assignee",
+    "select_priority": "Select a priority",
+    "description": "Description",
+    "description_placeholder": "Describe the issue or requirement...",
+    "create_ticket": "Create Ticket"
 }
-
-    

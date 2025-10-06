@@ -44,6 +44,7 @@
     "in-progress": "en progreso",
     "resolved": "resuelto",
     "closed": "cerrado",
+    "new": "Nuevo",
     "low": "baja",
     "medium": "media",
     "high": "alta",
@@ -98,7 +99,20 @@
     "create_user": "Crear Usuario",
     "select_role": "Seleccionar un rol",
     "field_is_required": "Este campo es obligatorio",
-    "password_min_length": "La contraseña debe tener al menos 6 caracteres"
+    "password_min_length": "La contraseña debe tener al menos 6 caracteres",
+    "new_ticket_desc": "Complete el formulario para crear un nuevo ticket.",
+    "ticket_type": "Tipo de Ticket",
+    "select_ticket_type": "Seleccione un tipo de ticket",
+    "requirement": "Requerimiento",
+    "incident": "Incidente",
+    "category": "Categoría",
+    "select_category": "Seleccione una categoría",
+    "requester_auto_filled": "Este campo se completa automáticamente.",
+    "select_client": "Seleccione un cliente",
+    "company": "Compañía",
+    "select_assignee": "Seleccione un responsable",
+    "select_priority": "Seleccione una prioridad",
+    "description": "Descripción",
+    "description_placeholder": "Describa el problema o requerimiento...",
+    "create_ticket": "Crear Ticket"
 }
-
-    
