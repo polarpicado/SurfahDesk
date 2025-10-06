@@ -9,18 +9,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { SuggestedArticles } from "./components/suggested-articles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/use-translation";
 import { useTicket } from "@/context/ticket-context";
 import { TicketComments } from "./components/ticket-comments";
 
-export default function TicketDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default function TicketDetailPage() {
+  const params = useParams<{ id: string }>();
   const { t, locale } = useTranslation();
   const { tickets, updateTicket } = useTicket();
   const ticket = tickets.find(t => t.id === params.id);
