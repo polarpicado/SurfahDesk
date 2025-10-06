@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -18,7 +19,7 @@ import {
   DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/context/auth-context";
-import { CreditCard, LogOut, User, Sun, Moon, Languages } from "lucide-react";
+import { LogOut, User, Sun, Moon, Languages } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAppContext } from "@/context/app-context";
 import Link from "next/link";
@@ -60,10 +61,6 @@ export function UserNav() {
               <User className="mr-2 h-4 w-4" />
               <span>{t('profile')}</span>
             </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <CreditCard className="mr-2 h-4 w-4" />
-            <span>{t('billing')}</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
