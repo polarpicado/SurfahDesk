@@ -65,9 +65,9 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
       return (
         <TooltipProvider>
             <Tooltip>
-                <TooltipTrigger>
+                <TooltipTrigger asChild>
                     <Badge
-                        className={cn({
+                        className={cn("cursor-default", {
                             "bg-blue-200 text-blue-800": status === "open",
                             "bg-yellow-200 text-yellow-800": status === "in-progress",
                             "bg-green-200 text-green-800": status === "resolved",
