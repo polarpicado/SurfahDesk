@@ -4,27 +4,26 @@
 import { AuthProvider, useAuth } from "@/context/auth-context";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { MainNav } from "@/components/main-nav";
 import { UserNav } from "@/components/user-nav";
 import {
   Sidebar,
   SidebarContent,
-  SidebarHeader,
-  SidebarInset,
   SidebarProvider,
-  SidebarTrigger,
+  SidebarInset,
+  useSidebar,
 } from "@/components/ui/sidebar";
-import { Waves } from "lucide-react";
-import Link from "next/link";
-import { Input } from "@/components/ui/input";
+import { Menu, Waves } from "lucide-react";
 import { AppProvider, useAppContext } from "@/context/app-context";
 import { useTranslation } from "@/hooks/use-translation";
 import { TicketProvider } from "@/context/ticket-context";
+import { MainNav } from "@/components/main-nav";
+import { Button } from "@/components/ui/button";
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const { t } = useTranslation();
+  const { isMobile, toggleSidebar } = useSidebar();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -58,8 +57,6 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon">
-        <SidebarHeader>
-        </SidebarHeader>
         <SidebarContent>
           <MainNav />
         </SidebarContent>
@@ -67,6 +64,14 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <header className="flex items-center justify-between h-14 px-4 border-b">
           <div className="flex items-center gap-2">
+            <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+                onClick={toggleSidebar}
+            >
+                <Menu className="w-5 h-5" />
+            </Button>
             <div className="p-2 bg-primary rounded-lg text-primary-foreground">
               <Waves className="w-6 h-6" />
             </div>

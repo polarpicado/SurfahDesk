@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Book, Home, FileText, Ticket, Users } from "lucide-react";
+import { Book, Home, FileText, Ticket, Users, Waves } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -56,7 +56,7 @@ export function MainNav({ className }: React.HTMLAttributes<HTMLElement>) {
   const isSettingsActive = pathname.startsWith('/settings');
 
   return (
-    <nav className={cn("flex-1", className)}>
+    <nav className={cn("flex-1 p-2", className)}>
       <SidebarMenu>
         {menuItemsConfig
           .filter((item) => item.roles.includes(userRole))
