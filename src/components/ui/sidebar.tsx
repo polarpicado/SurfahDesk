@@ -189,68 +189,34 @@ const Sidebar = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
     side?: "left" | "right"
-    variant?: "sidebar" | "floating" | "inset"
-    collapsible?: "offcanvas" | "icon" | "none"
   }
->(
-  (
-    {
-      side = "left",
-      variant = "sidebar",
-      collapsible = "offcanvas",
-      className,
-      children,
-      ...props
-    },
-    ref
-  ) => {
-    const { isMobile, state, open, openMobile, setOpenMobile } = useSidebar()
-    
-    if (isMobile) {
-      return (
-        <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-          <SheetContent
-            data-sidebar="sidebar"
-            data-mobile="true"
-            className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
-            style={
-              {
-                "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
-              } as React.CSSProperties
-            }
-            side={side}
-          >
-            <div className="flex h-full w-full flex-col">{children}</div>
-          </SheetContent>
-        </Sheet>
-      )
-    }
+>(({ side = "left", className, children, ...props }, ref) => {
+  const { isMobile, open, setOpen, openMobile, setOpenMobile } =
+    useSidebar()
 
-    return (
-      <div
+  const isOpen = isMobile ? openMobile : open
+  const setIsOpen = isMobile ? setOpenMobile : setOpen
+
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen} {...props}>
+      <SheetContent
         ref={ref}
-        className={cn(
-          "group peer hidden md:block text-sidebar-foreground z-20 transition-all duration-300 ease-in-out",
-          state === "collapsed" && "w-0",
-          state === "expanded" && "w-[var(--sidebar-width)]",
-          className
-        )}
-        data-state={state}
-        data-collapsible={state === "collapsed" ? collapsible : ""}
-        data-variant={variant}
-        data-side={side}
-        {...props}
+        data-sidebar="sidebar"
+        className="w-[var(--sidebar-width)] bg-sidebar p-0 text-sidebar-foreground transition-all duration-300 ease-in-out"
+        style={
+          {
+            "--sidebar-width": isMobile
+              ? SIDEBAR_WIDTH_MOBILE
+              : SIDEBAR_WIDTH,
+          } as React.CSSProperties
+        }
+        side={side}
       >
-        <div
-          data-sidebar="sidebar"
-          className="flex h-full w-[var(--sidebar-width)] flex-col bg-sidebar border-r"
-        >
-          {children}
-        </div>
-      </div>
-    )
-  }
-)
+        <div className="flex h-full w-full flex-col">{children}</div>
+      </SheetContent>
+    </Sheet>
+  )
+})
 Sidebar.displayName = "Sidebar"
 
 const SidebarTrigger = React.forwardRef<
