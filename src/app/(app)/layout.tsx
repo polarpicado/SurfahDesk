@@ -69,7 +69,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             </SheetContent>
         </Sidebar>
 
-        <div className="flex flex-col flex-1">
+        <div className="flex flex-col flex-1 w-full">
             <header className="flex items-center h-14 px-4 border-b shrink-0">
                 <div className="flex items-center gap-2">
                     <Button variant="ghost" size="icon" onClick={toggleSidebar}>
