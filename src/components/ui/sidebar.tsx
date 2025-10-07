@@ -76,14 +76,14 @@ const SidebarProvider = React.forwardRef<
     }, [])
 
     const getDefaultOpen = () => {
-        if (typeof window === 'undefined') return true;
+        if (typeof window === 'undefined') return false;
         if (isMobile) return false;
         const cookieValue = document.cookie
             .split("; ")
             .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`))
             ?.split("=")[1]
         
-        return cookieValue ? cookieValue === 'true' : true
+        return cookieValue ? cookieValue === 'true' : false
     }
     
     // This is the internal state of the sidebar.
@@ -789,5 +789,3 @@ export {
   SidebarTrigger,
   useSidebar,
 }
-
-    
