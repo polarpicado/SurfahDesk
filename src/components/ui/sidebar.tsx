@@ -83,7 +83,7 @@ const SidebarProvider = React.forwardRef<
             .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`))
             ?.split("=")[1]
         
-        return cookieValue ? cookieValue === 'true' : false
+        return cookieValue ? cookieValue === 'false' : false
     }
     
     // This is the internal state of the sidebar.
@@ -279,6 +279,7 @@ const Sidebar = React.forwardRef<
             className="flex h-full w-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow"
           >
             {children}
+            <SidebarTrigger />
           </div>
         </div>
       </div>
@@ -299,7 +300,7 @@ const SidebarTrigger = React.forwardRef<
       data-sidebar="trigger"
       variant="ghost"
       size="icon"
-      className={cn("h-7 w-7", className)}
+      className={cn("h-7 w-7 absolute top-1/2 -translate-y-1/2 -right-3.5 z-20 hidden md:flex", "group-data-[collapsible=icon]:-right-3.5 group-data-[collapsible=icon]:rotate-180", className)}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()

@@ -14,7 +14,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Search, Waves } from "lucide-react";
+import { Waves } from "lucide-react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { AppProvider, useAppContext } from "@/context/app-context";
@@ -59,12 +59,6 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-1">
-            <div className="p-2 bg-primary rounded-lg text-primary-foreground">
-              <Waves className="w-6 h-6 group-data-[collapsible=icon]:w-4 group-data-[collapsible=icon]:h-4" />
-            </div>
-            <span className="text-lg font-bold font-headline group-data-[collapsible=icon]:hidden">SurfahDesk</span>
-          </div>
         </SidebarHeader>
         <SidebarContent>
           <MainNav />
@@ -72,12 +66,11 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
         <header className="flex items-center justify-between h-14 px-4 border-b">
-          <div className="flex items-center gap-4">
-            <SidebarTrigger />
-            <div className="relative hidden md:block">
-              <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input placeholder={`${t('search')}...`} className="pl-8 h-9" />
+          <div className="flex items-center gap-2">
+            <div className="p-2 bg-primary rounded-lg text-primary-foreground">
+              <Waves className="w-6 h-6" />
             </div>
+            <span className="text-lg font-bold font-headline">SurfahDesk</span>
           </div>
           <UserNav />
         </header>
