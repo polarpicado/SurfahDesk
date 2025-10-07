@@ -84,7 +84,7 @@ const SidebarProvider = React.forwardRef<
             .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`))
             ?.split("=")[1]
         
-        return cookieValue ? cookieValue === 'true' : true
+        return cookieValue ? cookieValue === 'true' : false
     }
     
     // This is the internal state of the sidebar.
@@ -226,14 +226,15 @@ const Sidebar = React.forwardRef<
       )
     }
 
-    if (!open) {
-        return null;
-    }
-
     return (
       <div
         ref={ref}
-        className={cn("group peer hidden md:block text-sidebar-foreground z-20", className)}
+        className={cn(
+          "group peer hidden md:block text-sidebar-foreground z-20 transition-all duration-300 ease-in-out",
+          state === "collapsed" && "w-0",
+          state === "expanded" && "w-[var(--sidebar-width)]",
+          className
+        )}
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}

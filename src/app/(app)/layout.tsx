@@ -54,12 +54,6 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   return (
     <>
         <Sidebar>
-            <SidebarHeader>
-                 <div className="flex items-center gap-2">
-                    <Waves className="w-8 h-8 text-primary" />
-                    <span className="font-bold text-lg">SurfahDesk</span>
-                </div>
-            </SidebarHeader>
             <SidebarContent>
                 <MainNav />
             </SidebarContent>
@@ -68,13 +62,10 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
         <div className="flex flex-col flex-1">
             <header className="flex items-center h-14 px-4 border-b shrink-0">
                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
+                    <Button variant="ghost" size="icon" onClick={toggleSidebar}>
                         <Menu className="w-5 h-5" />
                     </Button>
-                     <div className="hidden items-center gap-2 md:flex">
-                        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-                            <Menu className="w-5 h-5" />
-                        </Button>
+                    <div className="flex items-center gap-2">
                         <Waves className="w-7 h-7 text-primary" />
                         <span className="font-bold text-lg">SurfahDesk</span>
                     </div>
