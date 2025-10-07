@@ -1,5 +1,4 @@
 
-
 "use client";
 import { AuthProvider, useAuth } from "@/context/auth-context";
 import { useRouter } from "next/navigation";
@@ -9,12 +8,11 @@ import {
   Sidebar,
   SidebarContent,
   SidebarProvider,
-  SidebarInset,
   useSidebar,
   SidebarHeader,
 } from "@/components/ui/sidebar";
-import { Menu, Waves, PanelLeft } from "lucide-react";
-import { AppProvider, useAppContext } from "@/context/app-context";
+import { Menu, Waves } from "lucide-react";
+import { AppProvider } from "@/context/app-context";
 import { useTranslation } from "@/hooks/use-translation";
 import { TicketProvider } from "@/context/ticket-context";
 import { MainNav } from "@/components/main-nav";
@@ -24,7 +22,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const { t } = useTranslation();
-  const { toggleSidebar, state } = useSidebar();
+  const { toggleSidebar } = useSidebar();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -55,31 +53,38 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <Sidebar collapsible="icon">
-        <SidebarHeader className="p-2 flex items-center justify-between">
-             <div className="flex items-center gap-2">
-                <Waves className="w-8 h-8 text-primary" />
-                <span className="font-bold text-lg group-data-[collapsible=icon]:hidden">SurfahDesk</span>
-            </div>
-            <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 group-data-[collapsible=icon]:rotate-180"
-                onClick={toggleSidebar}
-            >
-                <PanelLeft className="w-5 h-5" />
-            </Button>
-        </SidebarHeader>
-        <SidebarContent>
-          <MainNav />
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <div className="absolute top-4 right-4">
-            <UserNav />
+        <Sidebar>
+            <SidebarHeader>
+                 <div className="flex items-center gap-2">
+                    <Waves className="w-8 h-8 text-primary" />
+                    <span className="font-bold text-lg">SurfahDesk</span>
+                </div>
+            </SidebarHeader>
+            <SidebarContent>
+                <MainNav />
+            </SidebarContent>
+        </Sidebar>
+
+        <div className="flex flex-col flex-1">
+            <header className="flex items-center h-14 px-4 border-b shrink-0">
+                <div className="flex items-center gap-2">
+                    <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
+                        <Menu className="w-5 h-5" />
+                    </Button>
+                     <div className="hidden items-center gap-2 md:flex">
+                        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+                            <Menu className="w-5 h-5" />
+                        </Button>
+                        <Waves className="w-7 h-7 text-primary" />
+                        <span className="font-bold text-lg">SurfahDesk</span>
+                    </div>
+                </div>
+                <div className="ml-auto">
+                    <UserNav />
+                </div>
+            </header>
+            <main className="flex-1 p-4 overflow-auto md:p-8">{children}</main>
         </div>
-        <main className="flex-1 p-4 pt-16 overflow-auto md:p-8 md:pt-16">{children}</main>
-      </SidebarInset>
     </>
   );
 }

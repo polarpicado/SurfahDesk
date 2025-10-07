@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Book, Home, FileText, Ticket, Users, Waves } from "lucide-react";
+import { Book, Home, FileText, Ticket, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
