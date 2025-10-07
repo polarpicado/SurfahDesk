@@ -142,5 +142,6 @@
     "internal": "Internal",
     "ticket_closed": "Ticket Closed",
     "ticket_closed_no_comments": "This ticket is closed. No further comments or actions can be taken.",
-    "reanalyze": "Re-analyze"
+    "reanalyze": "Re-analyze",
+    "main_menu": "Main Menu"
 }

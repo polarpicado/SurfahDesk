@@ -17,6 +17,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { TicketProvider } from "@/context/ticket-context";
 import { MainNav } from "@/components/main-nav";
 import { Button } from "@/components/ui/button";
+import { SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -52,11 +53,20 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <>
+    <div className="flex min-h-screen">
         <Sidebar>
-            <SidebarContent>
-                <MainNav />
-            </SidebarContent>
+            <SheetContent side="left" className="p-0">
+                <SheetTitle className="sr-only">{t('main_menu')}</SheetTitle>
+                <SidebarHeader>
+                    <div className="flex items-center gap-2">
+                        <Waves className="w-7 h-7 text-primary" />
+                        <span className="font-bold text-lg">SurfahDesk</span>
+                    </div>
+                </SidebarHeader>
+                <SidebarContent>
+                    <MainNav />
+                </SidebarContent>
+            </SheetContent>
         </Sidebar>
 
         <div className="flex flex-col flex-1">
@@ -65,10 +75,6 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
                     <Button variant="ghost" size="icon" onClick={toggleSidebar}>
                         <Menu className="w-5 h-5" />
                     </Button>
-                    <div className="flex items-center gap-2">
-                        <Waves className="w-7 h-7 text-primary" />
-                        <span className="font-bold text-lg">SurfahDesk</span>
-                    </div>
                 </div>
                 <div className="ml-auto">
                     <UserNav />
@@ -76,7 +82,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             </header>
             <main className="flex-1 p-4 overflow-auto md:p-8">{children}</main>
         </div>
-    </>
+    </div>
   );
 }
 

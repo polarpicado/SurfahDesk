@@ -170,7 +170,7 @@ const SidebarProvider = React.forwardRef<
               } as React.CSSProperties
             }
             className={cn(
-              "group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar",
+              "group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar",
               className
             )}
             ref={ref}
@@ -199,21 +199,7 @@ const Sidebar = React.forwardRef<
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen} {...props}>
-      <SheetContent
-        ref={ref}
-        data-sidebar="sidebar"
-        className="w-[var(--sidebar-width)] bg-sidebar p-0 text-sidebar-foreground transition-all duration-300 ease-in-out"
-        style={
-          {
-            "--sidebar-width": isMobile
-              ? SIDEBAR_WIDTH_MOBILE
-              : SIDEBAR_WIDTH,
-          } as React.CSSProperties
-        }
-        side={side}
-      >
-        <div className="flex h-full w-full flex-col">{children}</div>
-      </SheetContent>
+      {children}
     </Sheet>
   )
 })
