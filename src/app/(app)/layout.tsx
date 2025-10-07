@@ -58,7 +58,10 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             <SheetContent side="left" className="p-0">
                 <SheetTitle className="sr-only">{t('main_menu')}</SheetTitle>
                 <SidebarHeader>
-                    {/* Header content moved to the main header */}
+                    <div className="flex items-center gap-2">
+                        <Waves className="w-7 h-7 text-primary" />
+                        <span className="font-bold text-lg">SurfahDesk</span>
+                    </div>
                 </SidebarHeader>
                 <SidebarContent>
                     <MainNav />
