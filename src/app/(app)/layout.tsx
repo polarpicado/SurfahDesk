@@ -53,15 +53,12 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen w-full">
         <Sidebar>
             <SheetContent side="left" className="p-0">
                 <SheetTitle className="sr-only">{t('main_menu')}</SheetTitle>
                 <SidebarHeader>
-                    <div className="flex items-center gap-2">
-                        <Waves className="w-7 h-7 text-primary" />
-                        <span className="font-bold text-lg">SurfahDesk</span>
-                    </div>
+                    {/* Header content moved to the main header */}
                 </SidebarHeader>
                 <SidebarContent>
                     <MainNav />
@@ -75,12 +72,16 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
                     <Button variant="ghost" size="icon" onClick={toggleSidebar}>
                         <Menu className="w-5 h-5" />
                     </Button>
+                    <div className="flex items-center gap-2">
+                        <Waves className="w-7 h-7 text-primary" />
+                        <span className="font-bold text-lg">SurfahDesk</span>
+                    </div>
                 </div>
                 <div className="ml-auto">
                     <UserNav />
                 </div>
             </header>
-            <main className="flex-1 p-4 overflow-auto md:p-8">{children}</main>
+            <main className="flex-1 p-4 overflow-auto md:p-8 w-full">{children}</main>
         </div>
     </div>
   );

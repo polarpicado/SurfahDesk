@@ -57,8 +57,8 @@ export default function DashboardPage() {
           Icon={Clock}
         />
       </div>
-      <div className={`grid gap-4 ${isAdminOrSpecialist ? 'md:grid-cols-2 lg:grid-cols-7' : 'grid-cols-1'}`}>
-        <Card className={isAdminOrSpecialist ? "col-span-4" : "col-span-1"}>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="col-span-full lg:col-span-4">
           <CardHeader>
             <CardTitle>{t('overview')}</CardTitle>
           </CardHeader>
@@ -67,7 +67,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
         {isAdminOrSpecialist && (
-            <Card className="col-span-4 lg:col-span-3">
+            <Card className="col-span-full lg:col-span-3">
             <CardHeader>
                 <CardTitle>{t('recent_tickets')}</CardTitle>
             </CardHeader>
