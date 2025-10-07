@@ -23,7 +23,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const { t } = useTranslation();
-  const { isMobile, toggleSidebar } = useSidebar();
+  const { toggleSidebar } = useSidebar();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -55,7 +55,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <SidebarProvider>
+    <>
       <Sidebar collapsible="icon">
         <SidebarContent>
           <MainNav />
@@ -72,16 +72,12 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             >
                 <Menu className="w-5 h-5" />
             </Button>
-            <div className="p-2 bg-primary rounded-lg text-primary-foreground">
-              <Waves className="w-6 h-6" />
-            </div>
-            <span className="text-lg font-bold font-headline">SurfahDesk</span>
           </div>
           <UserNav />
         </header>
         <main className="flex-1 p-4 overflow-auto md:p-8">{children}</main>
       </SidebarInset>
-    </SidebarProvider>
+    </>
   );
 }
 
@@ -95,7 +91,9 @@ export default function AppLayout({
     <AuthProvider>
       <AppProvider>
         <TicketProvider>
-            <AppLayoutContent>{children}</AppLayoutContent>
+            <SidebarProvider>
+                <AppLayoutContent>{children}</AppLayoutContent>
+            </SidebarProvider>
         </TicketProvider>
       </AppProvider>
     </AuthProvider>
