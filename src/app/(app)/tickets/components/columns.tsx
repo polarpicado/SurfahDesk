@@ -136,7 +136,7 @@ export const getColumns = (t: (key: string) => string): ColumnDef<Ticket>[] => [
   },
   {
     accessorKey: "priority",
-    minSize: 100,
+    minSize: 120,
     header: ({ column }) => {
         return (
           <Button
