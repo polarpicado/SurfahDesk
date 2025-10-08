@@ -9,6 +9,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/auth-context";
@@ -51,6 +52,7 @@ export function MainNav({ className }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
   const { user } = useAuth();
   const { t } = useTranslation();
+  const { setOpen } = useSidebar();
   const userRole = user?.role ?? "client";
 
   const isSettingsActive = pathname.startsWith('/settings');
@@ -68,6 +70,7 @@ export function MainNav({ className }: React.HTMLAttributes<HTMLElement>) {
                   asChild
                   isActive={isActive}
                   tooltip={t(labelKey)}
+                  onClick={() => setOpen(false)}
                 >
                   <Link href={href}>
                     <Icon />
